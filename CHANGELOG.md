@@ -1,7 +1,15 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.8.0...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.0...master)
+
+## [2.9.0 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.0)
+
+### Added
+- My role always sets your role in your group and in role polls, picking the role of your spec when you chose more than one; the Set in group switch is gone. ([962e41e](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/962e41e1bacc2b8df159a8b6589518623cdfc004))
+
+### Fixed
+- My role no longer lets you pick a role your class can't play, and marks roles that don't fit your spec. ([5a8b257](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/5a8b257ce26269591449804b10ae3b2827424b33))
 
 ## [2.8.0 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.8.0)
 
