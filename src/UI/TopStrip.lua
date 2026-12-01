@@ -65,7 +65,7 @@ local function BuildRoleButtons(roleBox, title)
     btn:SetScript("OnClick", function(self) ToggleRole(self.role) end)
     btn:SetScript("OnEnter", function(self)
       if self.can == false then
-        UI.Tip.Show(self, "RIGHT", L(def.name), "|cffff6b6b" .. L("role_cant") .. "|r")
+        UI.Tip.Show(self, "RIGHT", L(def.name), ARC.ORANGE .. L("role_cant") .. "|r\n\n" .. L("role_tip"))
       else
         UI.Tip.Show(self, "RIGHT", L(def.name), L("role_tip"))
       end

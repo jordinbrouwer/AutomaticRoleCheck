@@ -39,10 +39,10 @@ local function SyncRoles()
   local available = Available()
   for _, btn in ipairs(roleButtons) do
     local can = available[btn.role]
-    local on = state[btn.role] and can
+    local on = state[btn.role]
     btn.can = can
-    -- Three looks: on (gold), off but possible (normal border and text), and not possible for your
-    -- class (faint, with the icon greyed out).
+    -- Three looks: on (blue), off (normal border and text), and off and not meant for your class
+    -- (faint, with the icon greyed out). Such a role can still be switched on; the game decides.
     local c
     if on then c = THEME.ACCENT elseif can then c = THEME.GREY else c = { 0.2, 0.21, 0.24 } end
     UI.SetBorderColor(btn.border, c)
@@ -53,7 +53,7 @@ local function SyncRoles()
     else
       btn.bg:SetColorTexture(0.03, 0.03, 0.04, 1)
     end
-    if can then
+    if on or can then
       btn.label:SetTextColor(on and 0.35 or 0.85, on and 0.8 or 0.86, on and 1 or 0.9)
       btn:SetAlpha(1)
       btn.icon:SetDesaturated(false)
@@ -68,9 +68,6 @@ end
 -- Toggles one role. Several roles can be on at once, as in the Group Finder.
 local function ToggleRole(role)
   if not GetOptions() then return end
-  if not Available()[role] then
-    return
-  end
   local current = CurrentRoles()
   local want = { TANK = current.TANK, HEALER = current.HEALER, DAMAGER = current.DAMAGER }
   want[role] = not want[role]
