@@ -62,10 +62,18 @@ local function BuildRoleButtons(roleBox, title)
     btn.label:SetPoint("LEFT", btn, "LEFT", hasIcon and 26 or 8, 0)
     btn.label:SetText(L(def.name))
     btn.role = def.role
+    -- Orange "!" in the corner for a role that is not the one of your spec (shown by SyncRoles).
+    btn.warn = btn:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    btn.warn:SetPoint("RIGHT", btn, "RIGHT", -5, 0)
+    btn.warn:SetText("!")
+    btn.warn:SetTextColor(THEME.ORANGE[1], THEME.ORANGE[2], THEME.ORANGE[3])
+    btn.warn:Hide()
     btn:SetScript("OnClick", function(self) ToggleRole(self.role) end)
     btn:SetScript("OnEnter", function(self)
       if self.can == false then
-        UI.Tip.Show(self, "RIGHT", L(def.name), ARC.ORANGE .. L("role_cant") .. "|r\n\n" .. L("role_tip"))
+        UI.Tip.Show(self, "RIGHT", L(def.name), "|cffff6b6b" .. L("role_cant") .. "|r\n\n" .. L("role_tip"))
+      elseif self.offSpec then
+        UI.Tip.Show(self, "RIGHT", L(def.name), ARC.ORANGE .. L("role_not_spec") .. "|r\n\n" .. L("role_tip"))
       else
         UI.Tip.Show(self, "RIGHT", L(def.name), L("role_tip"))
       end

@@ -37,12 +37,16 @@ local function SyncRoles()
   if #roleButtons == 0 then return end
   local state = CurrentRoles()
   local available = Available()
+  local specRole = ARC.GetRoleName()
   for _, btn in ipairs(roleButtons) do
     local can = available[btn.role]
     local on = state[btn.role]
     btn.can = can
-    -- Three looks: on (blue), off (normal border and text), and off and not meant for your class
-    -- (faint, with the icon greyed out). Such a role can still be switched on; the game decides.
+    -- Not the role of your current spec: still allowed, but marked with an orange "!".
+    btn.offSpec = can and specRole ~= nil and specRole ~= btn.role
+    btn.warn:SetShown(btn.offSpec)
+    -- Three looks: on (blue), off (normal border and text), and not possible for your class
+    -- (faint, with the icon greyed out; it can't be switched on).
     local c
     if on then c = THEME.ACCENT elseif can then c = THEME.GREY else c = { 0.2, 0.21, 0.24 } end
     UI.SetBorderColor(btn.border, c)
@@ -69,6 +73,8 @@ end
 local function ToggleRole(role)
   if not GetOptions() then return end
   local current = CurrentRoles()
+  -- Your class can't play it: the game would refuse it. Switching such a role off is still fine.
+  if not current[role] and not Available()[role] then return end
   local want = { TANK = current.TANK, HEALER = current.HEALER, DAMAGER = current.DAMAGER }
   want[role] = not want[role]
   if not (want.TANK or want.HEALER or want.DAMAGER) then return end -- keep at least one role
@@ -92,6 +98,7 @@ end
 -- The icons follow the game: roles can also be changed in the Group Finder.
 local roleEvents = CreateFrame("Frame")
 roleEvents:RegisterEvent("LFG_ROLE_UPDATE")
+roleEvents:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED") -- the orange "!" follows your spec
 roleEvents:SetScript("OnEvent", function() wanted = nil SyncRoles() end)
 
 UI.ROLE_BOX_H, UI.ROLES, UI.SyncRoles, UI.ToggleRole = ROLE_BOX_H, ROLES, SyncRoles, ToggleRole
