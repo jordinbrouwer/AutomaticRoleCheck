@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.0...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.1...master)
+
+## [2.9.1 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.1)
+
+### Fixed
+- On classic your spec comes from the talent tree with the most points, so My role no longer says a Protection Paladin's tank role is not their spec's role. ([25e13f7](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/25e13f737e7262e506bc069fc45246999a0317f7))
 
 ## [2.9.0 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.0)
 
