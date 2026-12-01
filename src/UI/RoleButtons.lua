@@ -42,9 +42,8 @@ local function SyncRoles()
     local can = available[btn.role]
     local on = state[btn.role]
     btn.can = can
-    -- Not the role of your current spec: still allowed, but marked with an orange "!".
+    -- Not the role of your current spec: looks the same, only its tooltip says so.
     btn.offSpec = can and specRole ~= nil and specRole ~= btn.role
-    btn.warn:SetShown(btn.offSpec)
     -- Three looks: on (blue), off (normal border and text), and not possible for your class
     -- (faint, with the icon greyed out; it can't be switched on).
     local c
@@ -98,7 +97,7 @@ end
 -- The icons follow the game: roles can also be changed in the Group Finder.
 local roleEvents = CreateFrame("Frame")
 roleEvents:RegisterEvent("LFG_ROLE_UPDATE")
-roleEvents:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED") -- the orange "!" follows your spec
 roleEvents:SetScript("OnEvent", function() wanted = nil SyncRoles() end)
+ARC.OnSpecChange(function() SyncRoles() end) -- the tooltip follows your spec
 
 UI.ROLE_BOX_H, UI.ROLES, UI.SyncRoles, UI.ToggleRole = ROLE_BOX_H, ROLES, SyncRoles, ToggleRole

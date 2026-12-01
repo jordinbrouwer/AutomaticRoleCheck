@@ -7,8 +7,41 @@ local GetOptions = ARC.GetOptions
 local GetSpec = (C_SpecializationInfo and C_SpecializationInfo.GetSpecialization) or GetSpecialization
 local GetSpecInfo = (C_SpecializationInfo and C_SpecializationInfo.GetSpecializationInfo) or GetSpecializationInfo
 
--- "TANK", "HEALER" or "DAMAGER" for the current specialization.
+-- Classic clients have no real specialization (their spec functions answer the first talent tree), so there
+-- the talent tree with the most points counts. Roles of the trees in the game's order; nil where a tree is
+-- played as more than one role. Classes not listed only deal damage.
+local TREE_ROLES = {
+  PALADIN = { "HEALER", "TANK", "DAMAGER" },
+  WARRIOR = { "DAMAGER", "DAMAGER", "TANK" },
+  DRUID = { "DAMAGER", nil, "HEALER" },
+  PRIEST = { "HEALER", "HEALER", "DAMAGER" },
+  SHAMAN = { "DAMAGER", "DAMAGER", "HEALER" },
+  DEATHKNIGHT = {},
+}
+local TALENT_TREES = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE and GetTalentTabInfo ~= nil
+
+-- The role of the tree with the most points; nil with no points or a tie.
+local function TreeRole()
+  local best, bestPoints, tie = nil, 0, false
+  for i = 1, GetNumTalentTabs and GetNumTalentTabs() or 3 do
+    -- Classic Era gives (name, icon, points); later classic clients (id, name, text, icon, points).
+    local a, _, c, _, e = GetTalentTabInfo(i)
+    local points = tonumber(type(a) == "number" and e or c) or 0
+    if points > bestPoints then
+      best, bestPoints, tie = i, points, false
+    elseif points > 0 and points == bestPoints then
+      tie = true
+    end
+  end
+  if not best or tie then return end
+  local roles = TREE_ROLES[select(2, UnitClass("player"))]
+  if not roles then return "DAMAGER" end
+  return roles[best]
+end
+
+-- "TANK", "HEALER" or "DAMAGER" for the current specialization (nil when it is not clear).
 ARC.GetRoleName = function()
+  if TALENT_TREES then return TreeRole() end
   if not (GetSpec and GetSpecInfo) then return end
   local spec = GetSpec()
   if spec == nil then return end
@@ -52,8 +85,16 @@ ARC.ApplySpecRole = function()
   ARC.SetRoles(role == "TANK", role == "HEALER", role == "DAMAGER")
 end
 
-ARC.On("PLAYER_SPECIALIZATION_CHANGED", function(unit)
-  if unit ~= "player" then return end
+-- Runs fn when your specialization may have changed: a spec switch, or on classic spent talent points.
+ARC.OnSpecChange = function(fn)
+  ARC.On("PLAYER_SPECIALIZATION_CHANGED", function(unit) if unit == "player" then fn() end end)
+  if not TALENT_TREES then return end
+  for _, event in ipairs({ "CHARACTER_POINTS_CHANGED", "ACTIVE_TALENT_GROUP_CHANGED" }) do
+    if not (C_EventUtils and C_EventUtils.IsEventValid) or C_EventUtils.IsEventValid(event) then ARC.On(event, fn) end
+  end
+end
+
+ARC.OnSpecChange(function()
   local options = GetOptions()
   if not options then return end
   if options.FollowSpec then C_Timer.After(1, ARC.ApplySpecRole) end
