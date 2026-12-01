@@ -9,6 +9,7 @@
 
 ## DefaultState: enabled
 ## LoadOnDemand: 0
+## SavedVariables: AutomaticRoleCheck_Account
 ## SavedVariablesPerCharacter: AutomaticRoleCheck_Options
 
 Locale/enUS.lua

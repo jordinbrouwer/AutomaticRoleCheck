@@ -3,6 +3,7 @@ max_line_length = false
 globals = {
   "AutomaticRoleCheck",
   "AutomaticRoleCheck_Options",
+  "AutomaticRoleCheck_Account",  -- shared by all characters (notices seen once)
   "SLASH_AUTOMATICROLECHECK1",
   "SlashCmdList",
   "RolePollPopup",            -- its .role is set to the role you chose (Set in group)

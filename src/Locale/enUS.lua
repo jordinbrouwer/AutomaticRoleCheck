@@ -71,6 +71,7 @@ local enUS = {
   cmd_card_disable = "Switch off. With once: for the next check only.",
   cmd_card_minimap = "Show the button, hide it, or switch between the two.",
   cmd_title = "Commands",
+  notice_sound = "When something is accepted for you, a sound now plays: the game's own ready-check sound, just like WoW plays by default.\n\nDon't want it? Type |cfff26626/arc|r and untick |cffffd100Play a sound|r under |cffffd100When it is accepted|r.",
   cmd_invalid = "Invalid command.",
   cmd_invalid_enable = "Invalid enable command. Use: /arc enable [once].",
   cmd_invalid_disable = "Invalid disable command. Use: /arc disable [once].",

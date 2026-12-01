@@ -49,6 +49,12 @@ ARC.OnOptionChanged("Enabled", SyncGameSound)
 ARC.On("PLAYER_ENTERING_WORLD", function(isLogin, isReload)
   if not (isLogin or isReload) then return end
   SyncGameSound()
+  -- Once ever (for all characters): tell that the addon now plays a sound, until it is clicked away.
+  AutomaticRoleCheck_Account = AutomaticRoleCheck_Account or {}
+  if not AutomaticRoleCheck_Account.SeenSoundNotice then
+    AutomaticRoleCheck_Account.SeenSoundNotice = true
+    ARC.ShowToast(ARC.Loc("notice_sound"), "info", { sticky = true, width = 350 })
+  end
   -- the Group Finder "you are invited" dialog
   if LFGListInviteDialog_Show then hooksecurefunc("LFGListInviteDialog_Show", ARC.PlayGameSound) end
 end)
