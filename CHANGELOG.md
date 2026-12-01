@@ -1,7 +1,13 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.7.3...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.8.0...master)
+
+## [2.8.0 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.8.0)
+
+### Added
+- A one-time message explains the sound that plays when something is accepted. ([5299899](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/52998998e043c926bf786fbfc116178f6102eba2))
+- My role lets you switch on roles that are not recommended for your class. ([be2d890](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/be2d8902025d1db6b80fdf9349619d028cdfdd2b))
 
 ## [2.7.3 (2026-11-27)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.7.3)
 
