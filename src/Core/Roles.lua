@@ -28,16 +28,18 @@ ARC.SetRoles = function(tank, healer, damage)
   if InCombatLockdown() then return false end
   local leader = GetLFGRoles and select(1, GetLFGRoles()) or false
   pcall(SetLFGRoles, leader and true or false, tank and true or false, healer and true or false, damage and true or false)
-  local options = GetOptions()
-  if options and options.SetGroupRole and IsInGroup() then
+  if IsInGroup() then
     local role = ARC.GroupRole(tank, healer, damage)
     if role and UnitSetRole then pcall(UnitSetRole, "player", role) end
   end
   return true
 end
 
--- The one role to have in a group, from the roles you queue as (the first of tank, healer, damage).
+-- The one role to have in a group, from the roles you queue as: the one of your spec when it is among
+-- them, otherwise the first of tank, healer, damage.
 ARC.GroupRole = function(tank, healer, damage)
+  local spec = ARC.GetRoleName()
+  if ({ TANK = tank, HEALER = healer, DAMAGER = damage })[spec] then return spec end
   return tank and "TANK" or healer and "HEALER" or damage and "DAMAGER" or nil
 end
 
@@ -65,8 +67,5 @@ end)
 
 -- Joined a group: set the role there too, from the roles you queue as.
 ARC.On("GROUP_JOINED", function()
-  local options = GetOptions()
-  if options and options.SetGroupRole then
-    C_Timer.After(1, function() ARC.SetRoles(ARC.GetRoles()) end)
-  end
+  C_Timer.After(1, function() ARC.SetRoles(ARC.GetRoles()) end)
 end)

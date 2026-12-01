@@ -13,7 +13,7 @@ local checkboxFrames, roleButtons = UI.checkboxFrames, UI.roleButtons
 local ENABLED_W = 120                  -- the Enabled box
 local STRIP_GAP = 8                    -- between the Enabled box and the My role box
 local ROLE_BTN_W, ROLE_BTN_GAP = 78, 6 -- the three role buttons
-local FOLLOW_W, SET_W = 122, 132       -- the two switches at the right end of the My role box
+local FOLLOW_W = 122                   -- the switch at the right end of the My role box
 
 local function SectionTitle(box, text)
   local title = box:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -84,26 +84,23 @@ local function BuildRoleButtons(roleBox, title)
   end
 end
 
--- The box with the roles and the two switches "Follow spec" and "Set in group".
+-- The box with the roles and the switch "Follow spec".
 local function BuildRoleBox(parent)
   local box = CreateBox(parent, nil)
   box:SetHeight(ROLE_BOX_H)
   local title = SectionTitle(box, L("panel_group_role"))
   BuildRoleButtons(box, title)
-  local rowSet, swSet = CreateCheckboxRow(box, "SetGroupRole", L("panel_label_SetGroupRole"), L("panel_desc_SetGroupRole"))
-  rowSet:SetWidth(SET_W)
-  checkboxFrames["SetGroupRole"] = swSet
   local rowFollow, swFollow = CreateCheckboxRow(box, "FollowSpec", L("panel_label_FollowSpec"), L("panel_desc_FollowSpec"))
   rowFollow:SetWidth(FOLLOW_W)
   checkboxFrames["FollowSpec"] = swFollow
-  return box, title, rowFollow, rowSet
+  return box, title, rowFollow
 end
 
 -- Builds the top line into parent, starting at height y. Gives back where the boxes below it start.
 function UI.BuildTopStrip(parent, y)
   local stripY = y - 4
   local enabledBox = BuildEnabledBox(parent)
-  local roleBox, roleTitle, rowFollow, rowSet = BuildRoleBox(parent)
+  local roleBox, roleTitle, rowFollow = BuildRoleBox(parent)
 
   -- Places the strip for this width (it runs with every layout). One line when it fits; narrow: "Enabled"
   -- on its own line and "My role" in two lines. Gives back where the boxes below start.
@@ -112,20 +109,18 @@ function UI.BuildTopStrip(parent, y)
     enabledBox:ClearAllPoints()
     enabledBox:SetPoint("TOPLEFT", parent, "TOPLEFT", LAYOUT.OUTER, stripY)
     roleBox:ClearAllPoints()
-    rowSet:ClearAllPoints()
     rowFollow:ClearAllPoints()
     roleTitle:ClearAllPoints()
     local bottom
-    -- one line only when the roles AND the two switches really fit next to each other
+    -- one line only when the roles AND the switch really fit next to each other
     local need = ENABLED_W + STRIP_GAP + 8 + roleTitle:GetStringWidth() + 12 + 3 * ROLE_BTN_W + 2 * ROLE_BTN_GAP
-      + 24 + FOLLOW_W + 10 + SET_W + 8 + LAYOUT.OUTER
+      + 24 + FOLLOW_W + 8 + LAYOUT.OUTER
     if avail >= need then
       roleBox:SetPoint("TOPLEFT", parent, "TOPLEFT", LAYOUT.OUTER + ENABLED_W + STRIP_GAP, stripY)
       roleBox:SetWidth(avail - ENABLED_W - STRIP_GAP)
       roleBox:SetHeight(ROLE_BOX_H)
       roleTitle:SetPoint("LEFT", roleBox, "LEFT", 8, 0)
-      rowSet:SetPoint("RIGHT", roleBox, "RIGHT", -8, 0)
-      rowFollow:SetPoint("RIGHT", rowSet, "LEFT", -10, 0)
+      rowFollow:SetPoint("RIGHT", roleBox, "RIGHT", -8, 0)
       bottom = stripY - ROLE_BOX_H
     else
       local top2 = stripY - ROLE_BOX_H - 4
@@ -134,7 +129,6 @@ function UI.BuildTopStrip(parent, y)
       roleBox:SetHeight(ROLE_BOX_H * 2 - 2)
       roleTitle:SetPoint("LEFT", roleBox, "TOPLEFT", 8, -ROLE_BOX_H / 2)
       rowFollow:SetPoint("LEFT", roleBox, "BOTTOMLEFT", 8, ROLE_BOX_H / 2 - 1)
-      rowSet:SetPoint("LEFT", rowFollow, "RIGHT", 10, 0)
       bottom = top2 - (ROLE_BOX_H * 2 - 2)
     end
     enabledBox:Show()

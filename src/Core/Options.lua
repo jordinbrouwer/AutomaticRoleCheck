@@ -25,7 +25,6 @@ ARC.Defaults = {
   AcceptDelay = 0,         -- seconds to wait before accepting (out of combat)
   LinkCombat = true,       -- out-of-combat settings copy the in-combat ones (so the two sets of defaults below are the same)
   FollowSpec = false,      -- keep the roles you queue as in step with your current specialization
-  SetGroupRole = false,    -- also set your role in your group (outside combat)
   AcceptOutOfCombat = true,        -- out of combat: accept for you
   HideOutOfCombat = true,          -- ... without the popup showing
   PlaySoundOutOfCombat = true,
@@ -99,9 +98,9 @@ ARC.SetShowMinimapButton = function(value)
 end
 
 -- The saved file. DB_VERSION goes up when settings are renamed or removed; the steps run once.
-local DB_VERSION = 2
-local OBSOLETE_KEYS = {   -- settings of features that were taken out (the "accepted" notices, the button size)
-  "ShowNotice", "ShowNoticeOutOfCombat", "NoticeSeconds", "NoticeSecondsOutOfCombat", "MinimapSize",
+local DB_VERSION = 3
+local OBSOLETE_KEYS = {   -- settings of features that were taken out (the "accepted" notices, the button size, "Set in group")
+  "ShowNotice", "ShowNoticeOutOfCombat", "NoticeSeconds", "NoticeSecondsOutOfCombat", "MinimapSize", "SetGroupRole",
 }
 
 local function Migrate(options)

@@ -15,9 +15,8 @@ Every option shows a tooltip when you hover it. Most boxes have a `Reset` link t
 ### Enabled and My role
 
 - `Enabled`: switches the addon on or off.
-- `My role`: the `Tank`, `Healer` and `Damage` roles a role check gives you when you queue. Click a role to switch it on or off (not in combat).
+- `My role`: the `Tank`, `Healer` and `Damage` roles a role check gives you when you queue. They also set your role in your group and in role polls; with more than one, the one of your spec. Click a role to switch it on or off (not in combat).
 - `Follow spec`: your roles follow your specialization.
-- `Set in group`: also sets your role in your group, when you change it here or join a group (not in combat).
 
 ### When addon is enabled
 
