@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.1...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.2...master)
+
+## [2.9.2 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.2)
+
+### Fixed
+- On classic clients without real specializations, your role comes from the talent tree with the most points. ([70ff899](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/70ff89931f9ea513d51307ec07e43bb1bb89d428))
 
 ## [2.9.1 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.1)
 
