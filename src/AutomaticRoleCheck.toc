@@ -2,7 +2,7 @@
 
 ## Title: AutomaticRoleCheck
 ## Notes: Lightweight approach for automatically accepting role check pop-ups.
-## IconTexture: Interface\AddOns\AutomaticRoleCheck\Media\Logo
+## IconTexture: Interface\AddOns\AutomaticRoleCheck\AutomaticRoleCheck
 ## Version: @project-version@
 ## Author: Jordin
 ## X-Website: https://www.curseforge.com/wow/addons/automatic-role-check
@@ -16,6 +16,7 @@ Locale/enUS.lua
 Core/Core.lua
 Core/Options.lua
 Core/Sound.lua
+Core/Spec.lua
 Core/Roles.lua
 Core/Accept.lua
 UI/Base.lua

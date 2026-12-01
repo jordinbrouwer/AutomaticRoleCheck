@@ -1,6 +1,3 @@
--- Toasts: messages at the top of the screen. A band with the logo and name, the text, and a bar that runs out.
--- Click to close; the bar waits while the mouse is over it. ARC.ShowToast(text, kind, options): kind "info" or "error".
--- options: title, sticky (stays until clicked), width, cells = { { key, text, extras, wide } }: a grid of keys.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
@@ -10,18 +7,18 @@ local WIDTH = 290
 local PAD = 10
 local HEADER_H = 24
 local BAR_H = 3
-local GAP = 6                -- between two toasts
-local TOP_OFFSET = 140       -- from the top of the screen
+local GAP = 6
+local TOP_OFFSET = 140
 local MAX_TOASTS = 4
 local SECONDS = { info = 5, error = 7 }
 local TITLE_COLOR = { 0.91, 0.97, 1 }
 local BORDER = { info = { 0.11, 0.29, 0.4 }, error = { 0.8, 0.2, 0.2 } }
 local BAR = { info = THEME.ORANGE, error = { 1, 0.28, 0.28 } }
-local CELL_GAP_X, CELL_GAP_Y = 12, 10    -- between the cells of a grid
+local CELL_GAP_X, CELL_GAP_Y = 12, 10
 local KEY_H = 18
 local KEY_BG, KEY_EDGE, KEY_SHADOW = { 0.114, 0.133, 0.169 }, { 0.23, 0.26, 0.31 }, { 0.04, 0.05, 0.06 }
 local CELL_TEXT = { 0.79, 0.8, 0.83 }
-local OPT_BG, OPT_EDGE = { 0.075, 0.133, 0.173 }, { 0.165, 0.29, 0.36 }   -- the blue keys (what you can add)
+local OPT_BG, OPT_EDGE = { 0.075, 0.133, 0.173 }, { 0.165, 0.29, 0.36 }
 
 local pool, active = {}, {}
 
@@ -44,7 +41,6 @@ local function Release(toast)
   Layout()
 end
 
--- A key like a key of a keyboard. Orange for a command; blue (opt) for something you can add after it.
 local function MakeKey(toast, opt)
   local key = CreateFrame("Frame", nil, toast)
   key:SetHeight(KEY_H)
@@ -59,7 +55,7 @@ local function MakeKey(toast, opt)
     edge, text = KEY_EDGE, THEME.ORANGE
   end
   UI.AddBorder(key, edge)
-  local shadow = key:CreateTexture(nil, "ARTWORK")   -- the thick lower edge of a key
+  local shadow = key:CreateTexture(nil, "ARTWORK")
   shadow:SetPoint("BOTTOMLEFT", 1, 1)
   shadow:SetPoint("BOTTOMRIGHT", -1, 1)
   shadow:SetHeight(2)
@@ -76,7 +72,6 @@ local function SetKey(key, label)
   key:SetWidth(math.max(34, math.ceil(key.text:GetStringWidth()) + 16))
 end
 
--- One cell of a grid: a key (and maybe blue keys after it) with its explanation under it.
 local function MakeCell(toast)
   local cell = { key = MakeKey(toast, false), extras = {} }
   cell.plus = toast:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -100,7 +95,6 @@ local function HideCell(cell)
   for _, extra in ipairs(cell.extras) do extra:Hide() end
 end
 
--- Puts one cell at (x, y). Gives back its height.
 local function PlaceCell(toast, cell, data, x, y, width)
   SetKey(cell.key, data.key)
   cell.key:ClearAllPoints()
@@ -138,7 +132,6 @@ local function PlaceCell(toast, cell, data, x, y, width)
   return KEY_H + 5 + math.ceil(cell.desc:GetStringHeight())
 end
 
--- Fills the grid (two columns; a cell with wide = true takes a whole row) and gives back its height.
 local function FillCells(toast, cells, width)
   toast.cells = toast.cells or {}
   local colW = math.floor((width - 2 * PAD - CELL_GAP_X) / 2)
@@ -185,7 +178,6 @@ local function Create()
   toast.title:SetPoint("LEFT", logo, "RIGHT", 6, 0)
   toast.title:SetTextColor(TITLE_COLOR[1], TITLE_COLOR[2], TITLE_COLOR[3])
 
-  -- the cross (sticky toasts only)
   toast.cross = CreateFrame("Frame", nil, toast)
   toast.cross:SetSize(12, 12)
   toast.cross:SetPoint("RIGHT", band, "RIGHT", -9, 0)

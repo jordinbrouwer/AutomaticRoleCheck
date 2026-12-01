@@ -1,4 +1,3 @@
--- The options window: header, close button, resize grip, opening and closing.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local LAYOUT = UI.LAYOUT
@@ -16,13 +15,12 @@ local BG = { 0.07, 0.07, 0.08, 0.97 }
 local TITLE_COLOR = { 0.91, 0.97, 1 }
 local SUBTITLE_COLOR = { 0.22, 0.77, 1 }
 local FOOTER_COLOR = { 0.79, 0.8, 0.83 }
-local FOOTER_LINE = { 0.11, 0.29, 0.4 }   -- the thin line along the top of the band
-local HEADER_H = 44              -- the header band (at least; it grows when the description needs more lines)
-local HEADER_AIR = 7             -- above and below the name and description in the band
-local CONTENT_PADDING = 51 + LAYOUT.FOOTER   -- window height = content height + this (header, footer, edges and a little air)
-local headerExtra = 0            -- how much taller than HEADER_H the band is now
+local FOOTER_LINE = { 0.11, 0.29, 0.4 }
+local HEADER_H = 44
+local HEADER_AIR = 7
+local CONTENT_PADDING = 51 + LAYOUT.FOOTER
+local headerExtra = 0
 
----------------------------------------------------------------- keeping the window in step with the settings
 local function SyncAllCheckboxes()
   for key, sw in pairs(checkboxFrames) do
     if sw then sw:SetChecked(GetOptionValue(key) == true) end
@@ -37,10 +35,8 @@ ARC.RefreshWindow = function()
   Relayout()
 end
 
----------------------------------------------------------------- the parts of the window
 local window
 
--- The flat dark frame with the blue line along the top.
 local function BuildFrame()
   local frame = CreateFrame("Frame", "AutomaticRoleCheckWindow", UIParent)
   frame:SetSize(WINDOW.WIDTH, math.min(WINDOW.MAX_H, math.floor(UIParent:GetHeight() * 0.88)))
@@ -65,7 +61,6 @@ local function BuildFrame()
   return frame
 end
 
--- The header band: a dark blue bar with the logo, the name and the description from the .toc file.
 local function BuildHeader(frame)
   local header = CreateFrame("Frame", nil, frame)
   header:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -3)
@@ -84,23 +79,19 @@ local function BuildHeader(frame)
   title:SetText(ARC.AddonName)
   local sub = header:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -2)
-  -- stops left of the close button; a narrow window wraps it onto more lines (the band grows with it)
   sub:SetPoint("RIGHT", header, "RIGHT", -40, 0)
   sub:SetJustifyH("LEFT")
   sub:SetWordWrap(true)
   sub:SetTextColor(SUBTITLE_COLOR[1], SUBTITLE_COLOR[2], SUBTITLE_COLOR[3], 1)
-  local notes = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ARC.AddonName, "Notes"))
-    or (GetAddOnMetadata and GetAddOnMetadata(ARC.AddonName, "Notes"))
+  local notes = C_AddOns.GetAddOnMetadata(ARC.AddonName, "Notes")
   sub:SetText(notes and notes ~= "" and notes or L("header_sub"))
-  -- The band is as tall as the name and description need (with the same air above and below), and the
-  -- two are centred on the logo: the name sits half the description above the middle. Again after a resize.
   local function Fit()
     local h = math.max(HEADER_H, math.ceil(title:GetStringHeight() + 2 + sub:GetStringHeight() + 2 * HEADER_AIR))
     title:SetPoint("LEFT", header, "LEFT", 56, (sub:GetStringHeight() + 2) / 2)
     if math.abs(header:GetHeight() - h) < 0.5 then return end
     header:SetHeight(h)
     headerExtra = h - HEADER_H
-    Relayout()   -- the window height follows (the boxes hang under the band)
+    Relayout()
   end
   Fit()
   header:SetScript("OnSizeChanged", function() C_Timer.After(0, Fit) end)
@@ -108,7 +99,6 @@ local function BuildHeader(frame)
   return header
 end
 
--- A dark blue band along the bottom (like the header) with a hint about where to find the commands.
 local function BuildFooter(frame)
   local band = frame:CreateTexture(nil, "ARTWORK")
   band:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 1, 1)
@@ -125,7 +115,6 @@ local function BuildFooter(frame)
   hint:SetTextColor(FOOTER_COLOR[1], FOOTER_COLOR[2], FOOTER_COLOR[3])
   hint:SetText(L("footer_hint", ARC.ORANGE .. "/arc help|r"))
 end
--- A drawn cross in the top right corner.
 local function BuildCloseButton(frame)
   local close = CreateFrame("Button", nil, frame)
   close:SetSize(24, 22)
@@ -145,8 +134,6 @@ local function BuildCloseButton(frame)
   close:SetScript("OnClick", function() frame:Hide() end)
 end
 
--- The height of the window follows its content, but can be set by dragging (and is then remembered).
--- The window can never be taller than its content needs.
 local function SetupFitting(frame)
   S.fitWindow = function(contentH)
     local o = GetOptions()
@@ -165,8 +152,6 @@ local function SetupFitting(frame)
   end
 end
 
--- Showing: the saved size, and the layout done again right away and twice more (the window is built
--- hidden, so its sizes are only known a moment after it is shown): nothing has to be dragged into place.
 local function SetupShowing(frame)
   frame:SetScript("OnHide", CloseMenu)
   frame:HookScript("OnHide", function() UI.Tip.Hide() end)
@@ -177,7 +162,6 @@ local function SetupShowing(frame)
       if w and w > 0 then S.layoutParent:SetWidth(w) end
       scroll:UpdateScrollChildRect()
       scroll:SetVerticalScroll(scroll:GetVerticalScroll())
-      -- a hide and show makes the scroll area draw everything inside it again
       S.layoutParent:Hide()
       S.layoutParent:Show()
     end
@@ -199,12 +183,9 @@ local function SetupShowing(frame)
   end)
 end
 
--- Escape closes the window.
 local function SetupEscape(frame)
   tinsert(UISpecialFrames, "AutomaticRoleCheckWindow")
-  -- belt and braces: the window also listens for Escape itself, and passes every other key on
   frame:EnableKeyboard(true)
-  -- (changing what a frame passes on is not allowed in combat, so it is only done outside combat)
   if not InCombatLockdown() then frame:SetPropagateKeyboardInput(true) end
   frame:SetScript("OnKeyDown", function(self, key)
     if key == "ESCAPE" then
@@ -217,8 +198,6 @@ local function SetupEscape(frame)
   end)
 end
 
--- The grip in the bottom right corner: drag to change width and height, right-click for the default size.
--- The size is remembered.
 local function BuildGrip(frame)
   frame:SetResizable(true)
   if frame.SetResizeBounds then
@@ -231,7 +210,7 @@ local function BuildGrip(frame)
   grip:SetSize(14, 14)
   grip:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
   grip:SetFrameLevel(frame:GetFrameLevel() + 20)
-  local icon = grip:CreateTexture(nil, "OVERLAY")   -- our own picture (a corner of dots)
+  local icon = grip:CreateTexture(nil, "OVERLAY")
   icon:SetAllPoints()
   icon:SetTexture(ARC.Media.Grip)
   local function Paint(c) icon:SetVertexColor(c[1], c[2], c[3], 1) end
@@ -245,7 +224,6 @@ local function BuildGrip(frame)
   grip:SetScript("OnLeave", function() Paint(THEME.MUTED); UI.Tip.Hide() end)
   grip:SetScript("OnMouseDown", function(_, mouseButton)
     if mouseButton ~= "LeftButton" then return end
-    -- sizing from the top left corner: the window is anchored there first
     local left, top = frame:GetLeft(), frame:GetTop()
     frame:ClearAllPoints()
     frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
@@ -255,7 +233,6 @@ local function BuildGrip(frame)
   grip:SetScript("OnMouseUp", function(_, mouseButton)
     local o = GetOptions()
     if mouseButton == "RightButton" then
-      -- right-click: back to the default size
       if o then o.WindowWidth, o.WindowHeight = nil, nil end
       frame:SetWidth(WINDOW.WIDTH)
       Relayout()
@@ -270,7 +247,6 @@ local function BuildGrip(frame)
   end)
 end
 
----------------------------------------------------------------- the window
 local function BuildWindow()
   window = BuildFrame()
   local header = BuildHeader(window)
@@ -282,8 +258,6 @@ local function BuildWindow()
   UI.BuildCanvas(host)
   SetupFitting(window)
   SetupShowing(window)
-  -- measure the header again on every open (after SetupShowing, which sets OnShow): the first measure can come
-  -- before WoW has the width or the font, and then the description gets one line too few until the width changes
   window:HookScript("OnShow", function() C_Timer.After(0, header.Fit) end)
   SetupEscape(window)
   BuildGrip(window)

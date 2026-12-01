@@ -1,4 +1,3 @@
--- Which settings are shown, and where every box goes (a flow layout that follows the width).
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local S = UI.state
@@ -6,7 +5,6 @@ local LAYOUT = UI.LAYOUT
 local GetOptions, GetOptionValue = UI.GetOptions, UI.GetOptionValue
 local groups = UI.groups
 
--- Some settings only matter while another one is on; they are hidden while it is off.
 local REQUIRES = {
   HideInCombat = "AcceptInCombat",
   PlaySoundInCombat = "AcceptInCombat",
@@ -15,7 +13,6 @@ local REQUIRES = {
   PlaySoundOutOfCombat = "AcceptOutOfCombat",
   AcceptDelay = "AcceptOutOfCombat",
   SoundOutOfCombat = "PlaySoundOutOfCombat",
-  -- the other minimap settings only matter while the button is shown
   MinimapGlow = "ShowMinimapButton",
   MinimapLocked = "ShowMinimapButton",
 }
@@ -26,19 +23,14 @@ local function Needed(key)
   return GetOptionValue(parent) == true and Needed(parent)
 end
 
-
--- Puts every box and row in place (hidden rows take no room; boxes follow each other).
 local function Relayout()
   if not S.layoutParent then return end
   local options = GetOptions()
   local enabled = options ~= nil and options.Enabled == true
   local GAP = 8
   local avail = math.floor(math.max(300, (S.layoutParent:GetWidth() or 760) - LAYOUT.OUTER - LAYOUT.OUTER))
-  -- the top strip may need two lines in a narrow window; it says where the boxes start
   local top0 = S.placeStrip and S.placeStrip(avail) or S.layoutTop
 
-  -- Two sections, laid out like text: as many boxes side by side as fit. Section 1: the three option boxes.
-  -- Section 2: the table and the minimap box (narrow: the minimap box joins section 1, the table gets its own line).
   local wide = avail >= 390 + GAP + 340
   local SECTION_OF = { left = 1, c1 = 1, c2 = 1, c3 = 1, tbl = 2, right = 2, map = wide and 2 or 1 }
   local sections = { {}, {} }
@@ -79,7 +71,6 @@ local function Relayout()
       end
     end
   end
-  -- heights (the table needs its width first)
   local lineHeight, lineEqual = {}, {}
   for _, g in ipairs(shown) do
     local height
@@ -105,7 +96,6 @@ local function Relayout()
     lineHeight[key] = math.max(lineHeight[key] or 0, height)
     if g.column ~= "map" and g.column ~= "tbl" then lineEqual[key] = math.max(lineEqual[key] or 0, height) end
   end
-  -- place the lines under each other; the boxes of section 1 on a line are equally tall
   local y = top0
   for si = 1, 2 do
     local line = 0
@@ -124,9 +114,7 @@ local function Relayout()
   end
   local endY = y
   S.layoutParent:SetHeight(-endY + 2)
-  -- the window is as tall as its content (up to the height of the screen)
   if S.fitWindow then S.fitWindow(-endY + 2) end
-  -- The content height changed: the scroll bar follows on the next frame.
   if S.scrollUpdate then C_Timer.After(0, S.scrollUpdate) end
 end
 

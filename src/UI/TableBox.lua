@@ -1,5 +1,3 @@
--- The table "When it is accepted": the in-combat and out-of-combat settings side by side, with a link
--- button between the two columns that makes the second column follow the first.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
@@ -11,8 +9,6 @@ local CreateBox, OpenChoiceMenu, ChoiceText, AddReset = UI.CreateBox, UI.OpenCho
 local Needed = UI.Needed
 local tableCells, groups = UI.tableCells, UI.groups
 
--- Each row: label (locale key), kind of control, the in-combat setting (nil: only out of combat), the
--- out-of-combat setting.
 local TABLE_ROWS = {
   { "row_accept",   "check",  "AcceptInCombat",    "AcceptOutOfCombat" },
   { "row_hide",     "check",  "HideInCombat",      "HideOutOfCombat" },
@@ -20,7 +16,6 @@ local TABLE_ROWS = {
   { "row_sound",    "choice", "Sound",             "SoundOutOfCombat" },
   { "row_delay",    "choice", nil,                 "AcceptDelay" },
 }
--- the tooltip texts of each row: { in combat, out of combat, extra line } (locale keys)
 local ROW_TIPS = {
   row_accept = { "tip_accept_in", "tip_accept_out", "tip_accept_off" },
   row_hide = { "tip_hide_in", "tip_hide_out" },
@@ -29,26 +24,21 @@ local ROW_TIPS = {
   row_delay = { nil, "tip_delay_out" },
 }
 
-local COL_W = 96        -- width of a column
-local CELL_W = COL_W - 10  -- a chip in a column
-local ROW_H = 22        -- height of a row
-local HEAD_H = 18       -- height of the column headings
-local SEG_H = 8         -- a little air between the title and the column headings
-local COL_GAP = 48      -- room between the two columns, for the link in the middle
-local KNOT_Y = LAYOUT.BOX_HEADER + SEG_H + 16   -- where the link sits (from the top of the box)
+local COL_W = 96
+local CELL_W = COL_W - 10
+local ROW_H = 22
+local HEAD_H = 18
+local SEG_H = 8
+local COL_GAP = 48
+local KNOT_Y = LAYOUT.BOX_HEADER + SEG_H + 16
 
--- Where the middle of a column is, counted from the right edge of the box.
 local function ColumnX(col)
-  -- the right column ends exactly where the controls in the other boxes end
   local right = -LAYOUT.BOX_INDENT - CELL_W / 2
   if col == 2 then return right end
   return right - COL_W - COL_GAP
 end
 local MID_X = (ColumnX(1) + ColumnX(2)) / 2
 
----------------------------------------------------------------- the link between the columns
--- An icon between the two column headings: a round knob with two chain links. Linked: blue, the links
--- hooked into each other, and a bar joins the two columns. Not linked: grey, the links apart.
 local function BuildLink(box)
   local knot = CreateFrame("Button", nil, box)
   knot:SetSize(18, 18)
@@ -71,15 +61,13 @@ local function BuildLink(box)
   local function Paint(linked)
     local c = linked and THEME.ACCENT or THEME.GREY
     knot.ring:SetColorTexture(0, 0, 0, 0)
-    knot.fill:SetColorTexture(THEME.DISC[1], THEME.DISC[2], THEME.DISC[3], 1)   -- a dark disc: it hides the line behind the icon
+    knot.fill:SetColorTexture(THEME.DISC[1], THEME.DISC[2], THEME.DISC[3], 1)
     knot.icon:SetTexture(linked and ARC.Media.Linked or ARC.Media.Unlinked)
     knot.icon:SetVertexColor(c[1], c[2], c[3], 1)
   end
   return knot, Paint
 end
 
----------------------------------------------------------------- headings and lines
--- The column headings, a thin line under them, and the lines between the two columns.
 local function BuildHeader(box)
   for col, key in ipairs({ "panel_col_in", "panel_col_out" }) do
     local fs = box:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -93,19 +81,15 @@ local function BuildHeader(box)
   local lineY = -(LAYOUT.BOX_HEADER + SEG_H + HEAD_H)
   headLine:SetPoint("TOPLEFT", box, "TOPLEFT", LAYOUT.BOX_INDENT - 4, lineY)
   headLine:SetPoint("TOPRIGHT", box, "TOPRIGHT", -(LAYOUT.BOX_INDENT - 4), lineY)
-  -- a faint line between the columns (not while linked) ...
   local divider = box:CreateTexture(nil, "ARTWORK")
   divider:SetColorTexture(1, 1, 1, 0.06)
   UI.OnePixel(divider, false)
-  -- ... and a bar while linked, which joins them
   local joinBar = box:CreateTexture(nil, "ARTWORK")
   joinBar:SetColorTexture(THEME.ACCENT[1], THEME.ACCENT[2], THEME.ACCENT[3], 0.75)
   joinBar:SetWidth(3)
   return divider, joinBar
 end
 
----------------------------------------------------------------- one row
--- One tooltip for the whole row: a short line for each side (in combat, out of combat).
 local function ShowRowTip(owner, rowKey)
   local tips = ROW_TIPS[rowKey]
   local paragraphs = {}
@@ -122,7 +106,6 @@ local function ShowRowTip(owner, rowKey)
   UI.Tip.Show(owner, "RIGHT", L(rowKey), unpack(paragraphs))
 end
 
--- A switch or a chip for one setting. It is kept in tableCells so it follows the setting.
 local function MakeCell(box, kind, key, showTip)
   local cell = {}
   if kind == "check" then
@@ -148,7 +131,6 @@ end
 
 local function BuildRow(box, def, index)
   local r = { inKey = def[3], outKey = def[4] }
-  -- every second row has a faint band, so the eye can follow a row across
   r.band = box:CreateTexture(nil, "BACKGROUND")
   r.band:SetColorTexture(1, 1, 1, index % 2 == 1 and 0.035 or 0)
   r.label = box:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -160,10 +142,8 @@ local function BuildRow(box, def, index)
   local function ShowTip() ShowRowTip(r.hit, def[1]) end
   r.hit:SetScript("OnEnter", ShowTip)
   r.hit:SetScript("OnLeave", function(self) UI.Tip.Hide(self) end)
-  -- A setting that only exists on one side has nothing in the other column.
   if def[3] then r.inCell = MakeCell(box, def[2], def[3], ShowTip) end
   r.outCell = MakeCell(box, def[2], def[4], ShowTip)
-  -- the row's tooltip frame lies behind the switches and chips, so they get the clicks
   local level = box:GetFrameLevel()
   r.hit:SetFrameLevel(level + 1)
   if r.inCell then r.inCell.frame:SetFrameLevel(level + 3) end
@@ -171,7 +151,6 @@ local function BuildRow(box, def, index)
   return r
 end
 
--- Shows or hides a row and puts it at height `y`.
 local function PlaceRow(box, r, y, linked, linkedOut)
   r.band:ClearAllPoints()
   r.band:SetPoint("TOPLEFT", box, "TOPLEFT", LAYOUT.BOX_INDENT - 4, y)
@@ -191,18 +170,15 @@ local function PlaceRow(box, r, y, linked, linkedOut)
   end
   r.outCell.frame:ClearAllPoints()
   r.outCell.frame:SetPoint("TOP", box, "TOPRIGHT", ColumnX(2), y - 3)
-  -- Linked: the out-of-combat cells follow the in-combat ones and can't be changed here.
   r.outCell.enable(not (linked and linkedOut[r.outKey]))
 end
 
----------------------------------------------------------------- the whole table
 local function AddTableGroup(parent)
   local box = CreateBox(parent, L("panel_group_accepted"))
   local g = { box = box, column = "tbl", rows = {} }
   local linkedOut = {}
   for _, outKey in pairs(ARC.LinkedKeys or {}) do linkedOut[outKey] = true end
 
-  -- Reset for the whole table (the link too)
   local tableKeys = { "LinkCombat" }
   for _, def in ipairs(TABLE_ROWS) do
     if def[3] then tableKeys[#tableKeys + 1] = def[3] end
@@ -215,7 +191,6 @@ local function AddTableGroup(parent)
   local rows = {}
   for index, def in ipairs(TABLE_ROWS) do rows[index] = BuildRow(box, def, index) end
 
-  -- Puts the rows in place (a row with nothing to show takes no room); gives back the height of the box.
   g.tableLayout = function()
     local linked = GetOptionValue("LinkCombat") == true
     PaintLink(linked)
@@ -236,7 +211,6 @@ local function AddTableGroup(parent)
         count = count + 1
       end
     end
-    -- the link sits in the middle of the table, on the line between the columns
     knot:ClearAllPoints()
     knot:SetPoint("CENTER", box, "TOPRIGHT", MID_X, -KNOT_Y)
     local barHeight = math.max(1, count * ROW_H - 4)

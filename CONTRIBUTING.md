@@ -25,13 +25,14 @@ Everything is in `src/`; the load order is in `src/AutomaticRoleCheck.toc`.
   - `Core.lua`: the shared table, picture paths, messages (as toasts) and `ARC.On("EVENT", fn)` for game events.
   - `Options.lua`: defaults, `ARC.SetOption`, and tidying the saved settings (`DB_VERSION`).
   - `Sound.lua`: muting the game's ready-check sound and playing the chosen sounds.
-  - `Roles.lua`: your specialization and the roles you queue as.
+  - `Spec.lua`: your specialization (on classic: the talent tree with the most points).
+  - `Roles.lua`: the roles you queue as.
   - `Accept.lua`: accepting the popups, also in combat (waiting for combat to end).
   - `Minimap.lua`: the minimap button.
   - `Command.lua`: the `/arc` commands.
 - `src/UI/`: the options window; every file takes its tools from the `UI` table.
   - `Base.lua` (colours, sizes, shared state), `Widgets.lua`, `Tooltip.lua`, `Toast.lua` (messages), `Data.lua` (choices of the settings), `Controls.lua`, `RoleButtons.lua`, `Layout.lua` (which settings show, flow layout), `Scroll.lua`, `Groups.lua`, `TableBox.lua` ("When it is accepted"), `MinimapBox.lua` ("Minimap button"), `TopStrip.lua` ("Enabled" and "My role"), `Canvas.lua` (puts the boxes together), `Window.lua` (header, close, resize grip) and `SettingsPage.lua` (the page in the game's settings).
-- `src/Media/`: the addon's own `.tga` pictures (`ARC.Media.*` gives the paths).
+- `src/AutomaticRoleCheck.tga`: the logo. `src/Media/`: the addon's other `.tga` pictures (`ARC.Media.*` gives the paths).
 
 Rules of thumb:
 

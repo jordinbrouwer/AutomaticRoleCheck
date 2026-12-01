@@ -1,5 +1,3 @@
--- The box for the minimap button: three switches (show, colour, lock) and a grid of clicks.
--- Wide box: the switches on the left, the grid on the right. Narrow box: the grid under the switches.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
@@ -12,21 +10,18 @@ local CreateBox, OpenChoiceMenu, ChoiceText, AddReset = UI.CreateBox, UI.OpenCho
 local Needed = UI.Needed
 local checkboxFrames, tableCells, groups = UI.checkboxFrames, UI.tableCells, UI.groups
 
-local SWITCH_COL_W = 100   -- width of the column with the switches
+local SWITCH_COL_W = 100
 local SWITCH_ROW_H = 20
 local GRID_ROW_H, GRID_HEAD_H = 20, 13
-local GRID_LABEL_W = 40    -- width of the labels ("Left", "Right") in front of the chips
-local COMPACT_BELOW = 330  -- a box narrower than this uses the narrow layout
+local GRID_LABEL_W = 40
+local COMPACT_BELOW = 330
 
--- Each switch: setting, label and tooltip text (locale keys).
 local SWITCHES = {
   { "ShowMinimapButton", "mini_show_long", "panel_desc_ShowMinimapButton" },
   { "MinimapGlow", "mini_glow", "panel_desc_MinimapGlow" },
   { "MinimapLocked", "mini_lock", "panel_desc_MinimapLocked" },
 }
 
----------------------------------------------------------------- the switches
--- A row with a label and a switch; the whole row shows the tooltip and can be clicked.
 local function BuildSwitches(box)
   local switches = {}
   for _, def in ipairs(SWITCHES) do
@@ -49,7 +44,6 @@ local function BuildSwitches(box)
   return switches
 end
 
--- Shows the switches that are needed, one under the other. Gives back how many are shown.
 local function PlaceSwitches(box, switches, top)
   local shown = 0
   for _, s in ipairs(switches) do
@@ -64,8 +58,6 @@ local function PlaceSwitches(box, switches, top)
   return shown
 end
 
----------------------------------------------------------------- the grid of clicks
--- Rows: Left, Right. Columns: plain, with Shift. Each cell is a chip that opens the list of actions.
 local function BuildGrid(box)
   local grid = { heads = {}, labels = {}, chips = {} }
   grid.line = box:CreateTexture(nil, "ARTWORK")
@@ -111,8 +103,6 @@ local function ShowGrid(grid, show)
   end
 end
 
--- Puts the grid in place: next to the switches (wide box) or under them (narrow box).
--- Gives back how much taller the box gets (only the narrow box grows).
 local function PlaceGrid(box, grid, top, shownSwitches, compact)
   local x0, gridTop, colW, extra
   grid.line:ClearAllPoints()
@@ -126,8 +116,8 @@ local function PlaceGrid(box, grid, top, shownSwitches, compact)
     grid.line:SetPoint("TOPRIGHT", box, "TOPRIGHT", -8, gridTop + 4)
     extra = 8 + GRID_HEAD_H + 2 + #CLICK_BUTTONS * GRID_ROW_H
   else
-    local lineX = LAYOUT.BOX_INDENT + SWITCH_COL_W + 10   -- the line between the columns
-    x0 = lineX + 10                                         -- where the grid starts
+    local lineX = LAYOUT.BOX_INDENT + SWITCH_COL_W + 10
+    x0 = lineX + 10
     gridTop = top
     colW = math.max(60, math.floor(((box:GetWidth() or 340) - x0 - GRID_LABEL_W - 8) / 2))
     grid.line:SetHeight(0)
@@ -155,7 +145,6 @@ local function PlaceGrid(box, grid, top, shownSwitches, compact)
   return extra
 end
 
----------------------------------------------------------------- the whole box
 local function AddMinimapGroup(parent)
   local box = CreateBox(parent, L("panel_group_minimap"))
   local g = { box = box, column = "map", rows = {} }
@@ -166,7 +155,6 @@ local function AddMinimapGroup(parent)
   local switches = BuildSwitches(box)
   local grid = BuildGrid(box)
 
-  -- Puts everything in place; gives back the height of the box.
   g.tableLayout = function()
     local top = -(LAYOUT.BOX_HEADER + 4)
     local shown = PlaceSwitches(box, switches, top)

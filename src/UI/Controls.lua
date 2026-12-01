@@ -1,4 +1,3 @@
--- Boxes, rows with a switch, rows with a chip, and the dropdown list.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local ApplyOutline = UI.ApplyOutline
@@ -29,7 +28,6 @@ local function CreateBox(parent, label)
   return box
 end
 
--- A row with a label on the left and a switch on the right.
 local function CreateCheckboxRow(parent, configKey, labelText, tooltipText)
   local row = CreateFrame("Frame", nil, parent)
   row:SetHeight(LAYOUT.ROW_H)
@@ -63,8 +61,6 @@ local function CreateCheckboxRow(parent, configKey, labelText, tooltipText)
   return row, sw
 end
 
--- A dropdown of our own: a flat list under the chip with every choice of a setting; the current one is
--- gold. Click a choice to pick it, click anywhere else to close.
 local menuFrame, menuCatcher
 local function CloseMenu()
   if menuFrame then menuFrame:Hide() end
@@ -151,7 +147,6 @@ local function ChoiceText(key)
   return L(choices[1].label)
 end
 
--- A label and a chip that shows the current choice; clicking goes to the next one.
 local function CreateChoiceRow(parent, item)
   local row = CreateFrame("Frame", nil, parent)
   row:SetHeight(LAYOUT.ROW_H)

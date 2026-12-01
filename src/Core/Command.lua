@@ -25,7 +25,6 @@ local function EnsureOptionsLoaded()
   return false
 end
 
--- The list of commands: one toast with a key for each command; it stays until you click it.
 local HELP_CELLS = {
   { key = "/arc", text = "cmd_card_root" },
   { key = "/arc status", text = "cmd_card_status" },
@@ -110,7 +109,6 @@ SlashCmdList.AUTOMATICROLECHECK = function(cmd)
   action = action or ""
   arg = arg or ""
 
-  -- /arc alone opens the options; /arc help lists the commands.
   if action == "" then
     if EnsureOptionsLoaded() then ARC.OpenOptions() end
     return

@@ -1,8 +1,6 @@
--- What each setting can be, and how a setting is read and written.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 
--- The choices behind the chips that switch to the next value when clicked.
 local SOUNDS = {
   { value = 8959, label = "sound_raid_warning" },
   { value = 8960, label = "sound_ready_check" },
@@ -26,7 +24,6 @@ local CHOICES = {
     { value = 5, label = "choice_5s" },
   },
 }
--- What a click on the minimap button can do (the same list for every kind of click).
 local CLICK_ACTIONS = {
   { value = "toggle", label = "act_toggle" },
   { value = "options", label = "act_options" },
@@ -34,7 +31,7 @@ local CLICK_ACTIONS = {
   { value = "hide", label = "act_hide" },
   { value = "none", label = "act_none" },
 }
-local CLICK_SHORT = { toggle = "short_toggle", options = "short_options", once = "short_once", hide = "short_hide", none = "short_none" }   -- locale keys
+local CLICK_SHORT = { toggle = "short_toggle", options = "short_options", once = "short_once", hide = "short_hide", none = "short_none" }
 local CLICK_MODS = { "", "Shift" }
 local CLICK_BUTTONS = { "Left", "Right" }
 local CLICK_KEYS = {}
@@ -67,7 +64,6 @@ local function SetOption(key, value)
   elseif key == "ShowMinimapButton" then
     ARC.SetShowMinimapButton(value)
   else
-    -- the minimap button follows its settings straight away
     ARC.SetOption(key, value, key == "Enabled" or key:find("^Minimap") ~= nil)
   end
 end

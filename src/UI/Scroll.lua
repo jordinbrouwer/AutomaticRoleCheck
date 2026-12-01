@@ -1,13 +1,10 @@
--- The scroll area of the window, with its thin scroll bar.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
 local S = UI.state
 local Relayout = UI.Relayout
 
--- Builds the scroll area into host and gives back the frame that holds the boxes.
 function UI.CreateScrollArea(host)
-  -- Many settings: everything sits in a scroll area, so nothing runs off the bottom.
   local scroll = CreateFrame("ScrollFrame", nil, host)
   scroll:SetPoint("TOPLEFT", host, "TOPLEFT", 0, 0)
   scroll:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", 0, 0)
@@ -22,7 +19,6 @@ function UI.CreateScrollArea(host)
   end)
   S.layoutParent = parent
 
-  -- A thin scroll bar on the right: a track, and a thumb you can drag. It hides when everything fits.
   local track = CreateFrame("Frame", nil, host)
   track:SetWidth(3)
   track:SetPoint("TOPRIGHT", host, "TOPRIGHT", -5, -2)
@@ -39,8 +35,6 @@ function UI.CreateScrollArea(host)
     scroll:UpdateScrollChildRect()
     local range = scroll:GetVerticalScrollRange()
     local trackH = track:GetHeight()
-    -- If the window became taller (or the content shorter) while we were scrolled down, go back up
-    -- as far as needed: never stay scrolled past the end.
     if scroll:GetVerticalScroll() > (range or 0) then scroll:SetVerticalScroll(math.max(0, range or 0)) end
     if not range or range < 1 or not trackH or trackH <= 0 then
       scroll:SetVerticalScroll(0)

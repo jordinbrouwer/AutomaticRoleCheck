@@ -1,4 +1,3 @@
--- The settings: their defaults, changing them, and tidying the saved file when the addon loads.
 local ARC = AutomaticRoleCheck
 local GetOptions = ARC.GetOptions
 
@@ -10,30 +9,28 @@ ARC.Defaults = {
   EnableOnce = false,
   DisableOnceOnLogin = false,
   DisableOnceOnRoleChange = false,
-  AcceptInCombat = true,   -- in combat: accept right after combat ends (the game won't let addons do it earlier)
-  HideInCombat = true,     -- while waiting, the game's own popup is hidden
+  AcceptInCombat = true,
+  HideInCombat = true,
   PlaySoundInCombat = true,
-  Sound = 8960,            -- sound kit played when something starts waiting
-  AcceptRoleCheck = true,  -- which kinds of popup are accepted
+  Sound = 8960,
+  AcceptRoleCheck = true,
   AcceptRolePoll = true,
   AcceptInvite = true,
   AcceptSignUp = true,
-  AcceptTank = true,       -- ... and for which role you are playing
+  AcceptTank = true,
   AcceptHealer = true,
   AcceptDamage = true,
-  Scope = "everywhere",    -- "everywhere", "group" (a group or an instance) or "instance"
-  AcceptDelay = 0,         -- seconds to wait before accepting (out of combat)
-  LinkCombat = true,       -- out-of-combat settings copy the in-combat ones (so the two sets of defaults below are the same)
-  FollowSpec = false,      -- keep the roles you queue as in step with your current specialization
-  AcceptOutOfCombat = true,        -- out of combat: accept for you
-  HideOutOfCombat = true,          -- ... without the popup showing
+  Scope = "everywhere",
+  AcceptDelay = 0,
+  LinkCombat = true,
+  FollowSpec = false,
+  AcceptOutOfCombat = true,
+  HideOutOfCombat = true,
   PlaySoundOutOfCombat = true,
   SoundOutOfCombat = 8960,
   MinimapButtonAngle = 225,
-  MinimapGlow = true,         -- the check mark of the button shows on, off or waiting
-  MinimapLocked = false,      -- the button can't be dragged
-  -- What each click on the minimap button does: "toggle", "options", "once" (skip or allow the next check),
-  -- "hide" or "none". Names: MinimapLeftClick, MinimapShiftRightClick, MinimapCtrlMiddleClick, ...
+  MinimapGlow = true,
+  MinimapLocked = false,
   MinimapLeftClick = "toggle",
   MinimapRightClick = "options",
   MinimapMiddleClick = "none",
@@ -48,8 +45,6 @@ ARC.Defaults = {
   MinimapAltMiddleClick = "none",
 }
 
--- With "Linked" on, the out-of-combat settings copy the in-combat ones (the options window shows them
--- as two columns of one table).
 local IN_TO_OUT = {
   AcceptInCombat = "AcceptOutOfCombat",
   HideInCombat = "HideOutOfCombat",
@@ -58,7 +53,6 @@ local IN_TO_OUT = {
 }
 ARC.LinkedKeys = IN_TO_OUT
 
--- Other parts can follow a setting: ARC.OnOptionChanged("Enabled", function(value) ... end)
 local observers = {}
 ARC.OnOptionChanged = function(key, handler)
   observers[key] = observers[key] or {}
@@ -97,9 +91,8 @@ ARC.SetShowMinimapButton = function(value)
   return ARC.SetOption("ShowMinimapButton", value, true)
 end
 
--- The saved file. DB_VERSION goes up when settings are renamed or removed; the steps run once.
 local DB_VERSION = 3
-local OBSOLETE_KEYS = {   -- settings of features that were taken out (the "accepted" notices, the button size, "Set in group")
+local OBSOLETE_KEYS = {
   "ShowNotice", "ShowNoticeOutOfCombat", "NoticeSeconds", "NoticeSecondsOutOfCombat", "MinimapSize", "SetGroupRole",
 }
 

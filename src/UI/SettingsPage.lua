@@ -1,4 +1,3 @@
--- The game's own settings page: a short page with a button that opens the window.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
@@ -8,11 +7,8 @@ local FlatChip = UI.FlatChip
 local canvasFrame = CreateFrame("Frame")
 local SettingsPanel = _G.SettingsPanel
 
--- The game's own settings page is a short page with a button; the real settings are in a window
--- that /arc opens (built the first time it is needed).
 ARC.Panel = Settings.RegisterCanvasLayoutCategory(canvasFrame, L("settings_category"))
 
----------------------------------------------------------------- the game's settings page: a short page
 do
   local icon = canvasFrame:CreateTexture(nil, "ARTWORK")
   icon:SetSize(44, 44)

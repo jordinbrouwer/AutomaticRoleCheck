@@ -1,5 +1,3 @@
--- Our own tooltip: a dark box with a blue edge, a blue title and white text.
--- UI.Tip.Show(owner, anchor, title, paragraph, ...)  anchor "RIGHT" or "LEFT";  UI.Tip.Hide(owner)
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
@@ -22,7 +20,7 @@ local body = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 body:SetJustifyH("LEFT")
 body:SetTextColor(1, 1, 1)
 body:SetSpacing(2)
-UI.ApplyOutline(frame)   -- the thin outline, like the rest of the window
+UI.ApplyOutline(frame)
 
 local Tip = {}
 UI.Tip = Tip

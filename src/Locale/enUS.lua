@@ -7,7 +7,6 @@ local enUS = {
   page_desc = "Accepts role checks, role polls, group invites and sign-ups for you, in and out of combat. Set your roles, what to accept and when.",
   page_open = "Open AutomaticRoleCheck",
   page_hint = "or type /arc",
-  -- table rows, choices and sounds
   row_accept = "Accept for me",
   row_hide = "Hide the popup",
   row_sound_on = "Play a sound",

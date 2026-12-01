@@ -1,4 +1,3 @@
--- The line at the top: the Enabled box and the My role box (one line, or two when the window is narrow).
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local S = UI.state
@@ -10,10 +9,10 @@ local CreateBox, CreateCheckboxRow = UI.CreateBox, UI.CreateCheckboxRow
 local ROLE_BOX_H, ROLES, ToggleRole = UI.ROLE_BOX_H, UI.ROLES, UI.ToggleRole
 local checkboxFrames, roleButtons = UI.checkboxFrames, UI.roleButtons
 
-local ENABLED_W = 120                  -- the Enabled box
-local STRIP_GAP = 8                    -- between the Enabled box and the My role box
-local ROLE_BTN_W, ROLE_BTN_GAP = 78, 6 -- the three role buttons
-local FOLLOW_W = 122                   -- the switch at the right end of the My role box
+local ENABLED_W = 120
+local STRIP_GAP = 8
+local ROLE_BTN_W, ROLE_BTN_GAP = 78, 6
+local FOLLOW_W = 122
 
 local function SectionTitle(box, text)
   local title = box:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -22,8 +21,6 @@ local function SectionTitle(box, text)
   return title
 end
 
----------------------------------------------------------------- Enabled
--- "Enabled": a box like the role box, with a blue title and the switch; click anywhere on it.
 local function BuildEnabledBox(parent)
   local box = CreateBox(parent, nil)
   box:SetSize(ENABLED_W, ROLE_BOX_H)
@@ -42,8 +39,6 @@ local function BuildEnabledBox(parent)
   return box
 end
 
----------------------------------------------------------------- My role
--- The three role buttons (Tank, Healer, Damage), one after the other, starting after `title`.
 local function BuildRoleButtons(roleBox, title)
   local prev
   for _, def in ipairs(ROLES) do
@@ -52,7 +47,7 @@ local function BuildRoleButtons(roleBox, title)
     if prev then btn:SetPoint("LEFT", prev, "RIGHT", ROLE_BTN_GAP, 0) else btn:SetPoint("LEFT", title, "RIGHT", 12, 0) end
     btn.bg = btn:CreateTexture(nil, "BACKGROUND")
     btn.bg:SetAllPoints()
-    btn.border = UI.AddBorder(btn, THEME.GREY)   -- the colour is set by SyncRoles
+    btn.border = UI.AddBorder(btn, THEME.GREY)
     btn.icon = btn:CreateTexture(nil, "ARTWORK")
     btn.icon:SetSize(16, 16)
     btn.icon:SetPoint("LEFT", btn, "LEFT", 6, 0)
@@ -78,7 +73,6 @@ local function BuildRoleButtons(roleBox, title)
   end
 end
 
--- The box with the roles and the switch "Follow spec".
 local function BuildRoleBox(parent)
   local box = CreateBox(parent, nil)
   box:SetHeight(ROLE_BOX_H)
@@ -90,14 +84,11 @@ local function BuildRoleBox(parent)
   return box, title, rowFollow
 end
 
--- Builds the top line into parent, starting at height y. Gives back where the boxes below it start.
 function UI.BuildTopStrip(parent, y)
   local stripY = y - 4
   local enabledBox = BuildEnabledBox(parent)
   local roleBox, roleTitle, rowFollow = BuildRoleBox(parent)
 
-  -- Places the strip for this width (it runs with every layout). One line when it fits; narrow: "Enabled"
-  -- on its own line and "My role" in two lines. Gives back where the boxes below start.
   S.placeStrip = function(avail)
     avail = avail or 760
     enabledBox:ClearAllPoints()
@@ -106,7 +97,6 @@ function UI.BuildTopStrip(parent, y)
     rowFollow:ClearAllPoints()
     roleTitle:ClearAllPoints()
     local bottom
-    -- one line only when the roles AND the switch really fit next to each other
     local need = ENABLED_W + STRIP_GAP + 8 + roleTitle:GetStringWidth() + 12 + 3 * ROLE_BTN_W + 2 * ROLE_BTN_GAP
       + 24 + FOLLOW_W + 8 + LAYOUT.OUTER
     if avail >= need then

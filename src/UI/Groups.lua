@@ -1,4 +1,3 @@
--- The reset link in the corner of a box, and the boxes with plain rows.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
@@ -8,14 +7,11 @@ local CreateBox, CreateCheckboxRow, CreateChoiceRow = UI.CreateBox, UI.CreateChe
 local checkboxFrames, groups = UI.checkboxFrames, UI.groups
 
   local function AddReset(box, keys)
-    -- A small grey "Reset" in the corner of the box title. The first click asks "Click again"
-    -- (for three seconds); the second click puts the settings of this box back to their defaults.
     local link = CreateFrame("Button", nil, box)
     link:SetHeight(14)
     link:SetPoint("TOPRIGHT", box, "TOPRIGHT", -5, -2)
     link.text = link:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     link.text:SetPoint("RIGHT", link, "RIGHT", 0, 0)
-    -- the reset icon (our own copy of the arrow), tinted with the text
     link.icon = link:CreateTexture(nil, "ARTWORK")
     link.icon:SetSize(9, 9)
     link.icon:SetPoint("RIGHT", link, "RIGHT", 0, 0)
@@ -39,7 +35,6 @@ local checkboxFrames, groups = UI.checkboxFrames, UI.groups
     local function DoReset()
       if not GetOptions() then return end
       local defaults = ARC.Defaults or {}
-      -- the link first, so the in-combat values don't copy over the out-of-combat ones while resetting
       for _, key in ipairs(keys) do
         if key == "LinkCombat" and defaults[key] ~= nil then SetOption(key, defaults[key]) end
       end

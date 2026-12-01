@@ -1,4 +1,3 @@
--- The three role buttons (Tank, Healer, Damage) and what they do.
 local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
@@ -6,18 +5,14 @@ local roleButtons = UI.roleButtons
 local L = ARC.Loc
 local GetOptions = UI.GetOptions
 
--- The three role icons ("My role"): the roles you queue as in the Group Finder.
 local ROLE_BOX_H = 26
 local ROLES = {
   { role = "TANK",    name = "role_tank",   atlas = "UI-LFG-RoleIcon-Tank-Micro-GroupFinder"   },
   { role = "HEALER",  name = "role_healer", atlas = "UI-LFG-RoleIcon-Healer-Micro-GroupFinder" },
   { role = "DAMAGER", name = "role_damage", atlas = "UI-LFG-RoleIcon-DPS-Micro-GroupFinder"    },
 }
--- The game confirms a change slowly. For 1.5 seconds the icons show what you asked for,
--- so clicking two roles in a row works.
 local wanted, wantedAt
 
--- Which roles your class can fill at all.
 local function Available()
   if UnitGetAvailableRoles then
     local tank, healer, damage = UnitGetAvailableRoles("player")
@@ -42,10 +37,7 @@ local function SyncRoles()
     local can = available[btn.role]
     local on = state[btn.role]
     btn.can = can
-    -- Not the role of your current spec: looks the same, only its tooltip says so.
     btn.offSpec = can and specRole ~= nil and specRole ~= btn.role
-    -- Three looks: on (blue), off (normal border and text), and not possible for your class
-    -- (faint, with the icon greyed out; it can't be switched on).
     local c
     if on then c = THEME.ACCENT elseif can then c = THEME.GREY else c = { 0.2, 0.21, 0.24 } end
     UI.SetBorderColor(btn.border, c)
@@ -68,22 +60,19 @@ local function SyncRoles()
   end
 end
 
--- Toggles one role. Several roles can be on at once, as in the Group Finder.
 local function ToggleRole(role)
   if not GetOptions() then return end
   local current = CurrentRoles()
-  -- Your class can't play it: the game would refuse it. Switching such a role off is still fine.
   if not current[role] and not Available()[role] then return end
   local want = { TANK = current.TANK, HEALER = current.HEALER, DAMAGER = current.DAMAGER }
   want[role] = not want[role]
-  if not (want.TANK or want.HEALER or want.DAMAGER) then return end -- keep at least one role
+  if not (want.TANK or want.HEALER or want.DAMAGER) then return end
   if not ARC.SetRoles(want.TANK, want.HEALER, want.DAMAGER) then
     ARC.PrintError(L("roles_combat"))
     return
   end
   wanted, wantedAt = want, GetTime()
   SyncRoles()
-  -- Afterwards, look at what the game really did: if it did not accept the change, say so.
   C_Timer.After(1.6, function()
     wanted = nil
     local t, h, d = ARC.GetRoles()
@@ -94,10 +83,9 @@ local function ToggleRole(role)
   end)
 end
 
--- The icons follow the game: roles can also be changed in the Group Finder.
 local roleEvents = CreateFrame("Frame")
 roleEvents:RegisterEvent("LFG_ROLE_UPDATE")
 roleEvents:SetScript("OnEvent", function() wanted = nil SyncRoles() end)
-ARC.OnSpecChange(function() SyncRoles() end) -- the tooltip follows your spec
+ARC.OnSpecChange(function() SyncRoles() end)
 
 UI.ROLE_BOX_H, UI.ROLES, UI.SyncRoles, UI.ToggleRole = ROLE_BOX_H, ROLES, SyncRoles, ToggleRole
