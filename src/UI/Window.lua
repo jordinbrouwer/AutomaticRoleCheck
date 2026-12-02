@@ -141,14 +141,12 @@ local function SetupFitting(frame)
     if frame.SetResizeBounds then
       frame:SetResizeBounds(WINDOW.MIN_W, math.min(WINDOW.MIN_H, fit), math.min(WINDOW.MAX_W, UIParent:GetWidth()), fit)
     end
-    if o and o.WindowHeight then
-      if frame:GetHeight() > fit + 0.5 and not frame.sizing then
-        frame:SetHeight(fit)
-        o.WindowHeight = fit
-      end
-      return
-    end
-    frame:SetHeight(math.floor(math.max(160, math.min(math.floor(UIParent:GetHeight() * 0.92), contentH + CONTENT_PADDING + headerExtra)) + 0.5))
+    S.fitHeight = fit
+    if frame.sizing then return end
+    -- No saved height means "fit the content", so the window grows back when hidden boxes return.
+    local saved = o and tonumber(o.WindowHeight)
+    local want = saved and math.min(saved, fit) or math.min(fit, math.floor(UIParent:GetHeight() * 0.92))
+    if math.abs(frame:GetHeight() - want) > 0.5 then frame:SetHeight(want) end
   end
 end
 
@@ -241,7 +239,10 @@ local function BuildGrip(frame)
     frame:StopMovingOrSizing()
     frame.sizing = false
     if o then
-      o.WindowWidth, o.WindowHeight = math.floor(frame:GetWidth() + 0.5), math.floor(frame:GetHeight() + 0.5)
+      local height = math.floor(frame:GetHeight() + 0.5)
+      -- A height dragged to the full content is kept as "fit" (nil), not as a number.
+      if S.fitHeight and height >= S.fitHeight - 1 then height = nil end
+      o.WindowWidth, o.WindowHeight = math.floor(frame:GetWidth() + 0.5), height
     end
     Relayout()
   end)

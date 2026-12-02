@@ -3,6 +3,9 @@ Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
 ## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.3...master)
 
+### Fixed
+- The options window grows back with its content when hidden boxes return, instead of keeping a smaller height with a scrollbar.
+
 ## [2.9.3 (2026-12-02)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.3)
 
 ### Fixed
