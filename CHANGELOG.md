@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.2...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.3...master)
+
+## [2.9.3 (2026-12-02)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.3)
+
+### Fixed
+- On WoW Forever your role comes from the talent tree with the most points, so a Protection Paladin is seen as a tank instead of damage. ([4111d54](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/4111d546f05f63a42d4a491cdccbe30230607652))
 
 ## [2.9.2 (2026-12-01)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.2)
 
