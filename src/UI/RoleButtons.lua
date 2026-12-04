@@ -83,9 +83,7 @@ local function ToggleRole(role)
   end)
 end
 
-local roleEvents = CreateFrame("Frame")
-roleEvents:RegisterEvent("LFG_ROLE_UPDATE")
-roleEvents:SetScript("OnEvent", function() wanted = nil SyncRoles() end)
+ARC.On("LFG_ROLE_UPDATE", function() wanted = nil SyncRoles() end)
 ARC.OnSpecChange(function() SyncRoles() end)
 
 UI.ROLE_BOX_H, UI.ROLES, UI.SyncRoles, UI.ToggleRole = ROLE_BOX_H, ROLES, SyncRoles, ToggleRole

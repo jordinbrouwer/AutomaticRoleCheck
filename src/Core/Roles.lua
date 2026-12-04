@@ -33,15 +33,16 @@ ARC.ApplySpecRole = function()
   ARC.SetRoles(role == "TANK", role == "HEALER", role == "DAMAGER")
 end
 
+ARC.OnOptionChanged("FollowSpec", ARC.ApplySpecRole)
+
 ARC.OnSpecChange(function()
   local options = GetOptions()
   if not options then return end
   if options.FollowSpec then C_Timer.After(1, ARC.ApplySpecRole) end
-  if not options.DisableOnceOnRoleChange then return end
   local roleName = ARC.GetRoleName()
   if roleName == options.LastRole then return end
-  ARC.SetDisableOnce(true)
   options.LastRole = roleName
+  if options.DisableOnceOnRoleChange and options.Enabled then ARC.SetDisableOnce(true) end
 end)
 
 ARC.On("GROUP_JOINED", function()

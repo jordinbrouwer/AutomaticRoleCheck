@@ -22,7 +22,7 @@ Everything is in `src/`; the load order is in `src/AutomaticRoleCheck.toc`.
 
 - `src/Locale/enUS.lua`: all texts the player sees (`L("key")`; a missing key shows the key itself).
 - `src/Core/`: the addon itself.
-  - `Core.lua`: the shared table, picture paths, messages (as toasts) and `ARC.On("EVENT", fn)` for game events.
+  - `Core.lua`: the shared table, picture paths, messages (as toasts) and `ARC.On("EVENT", fn)` for game events (an event this client does not have is skipped).
   - `Options.lua`: defaults, `ARC.SetOption`, and tidying the saved settings (`DB_VERSION`).
   - `Sound.lua`: muting the game's ready-check sound and playing the chosen sounds.
   - `Spec.lua`: your specialization (on classic: the talent tree with the most points).

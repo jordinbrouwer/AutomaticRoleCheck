@@ -67,13 +67,25 @@ local function Wait(button)
   ARC.RefreshMinimapState()
 end
 
+local function Click(button)
+  button:Click()
+  local options = GetOptions()
+  if options and options.EnableOnce then ARC.SetEnableOnce(false) end
+end
+
+local function Unwait(button)
+  if not pending[button] then return end
+  pending[button] = nil
+  ARC.RefreshMinimapState()
+end
+
 ARC.On("PLAYER_REGEN_ENABLED", function()
   local any = false
   for button in pairs(pending) do
     any = true
     pending[button] = nil
     ShowPopup(button)
-    if Still(button) then button:Click() end
+    if Still(button) then Click(button) end
   end
   if any then ARC.RefreshMinimapState() end
 end)
@@ -90,7 +102,6 @@ local function RoleAllowed(options)
 end
 
 local function ShouldAccept(button, options)
-  if options.Enabled and IsShiftKeyDown() then ARC.SetDisableOnce(true) end
   if not options.Enabled and not options.EnableOnce then return false end
   if options.DisableWhilstAFK and UnitIsAFK("player") then return false end
   if options["Accept" .. PopupKind(button)] == false then return false end
@@ -98,11 +109,11 @@ local function ShouldAccept(button, options)
   if options.Scope == "group" and not (IsInGroup() or IsInInstance()) then return false end
   if options.Scope == "instance" and not IsInInstance() then return false end
   if options.AcceptOutOfCombat == false and not InCombatLockdown() then return false end
-  if options.DisableOnce then
+  if options.Enabled and IsShiftKeyDown() then return false end
+  if options.Enabled and options.DisableOnce then
     ARC.SetDisableOnce(false)
     return false
   end
-  if options.EnableOnce then ARC.SetEnableOnce(false) end
   return true
 end
 
@@ -116,9 +127,9 @@ local function AcceptNow(button)
     if options.AcceptInCombat ~= false then Wait(button) else LeaveToYou(button) end
     return
   end
-  if options.AcceptOutOfCombat == false then return end
+  if options.AcceptOutOfCombat == false or not Still(button) then return end
   if options.HideOutOfCombat ~= false then HidePopup(button) end
-  button:Click()
+  Click(button)
   C_Timer.After(0.3, function() ShowPopup(button) end)
   if options.PlaySoundOutOfCombat == true then
     ARC.PlayOwnSound(tonumber(options.SoundOutOfCombat) or 8960)
@@ -141,7 +152,10 @@ ARC.Accept = function(button)
   local options = GetOptions()
   if not options then return end
   if IsRolePoll(button) then PickPollRole() end
-  if not ShouldAccept(button, options) then return LeaveToYou(button) end
+  if not ShouldAccept(button, options) then
+    Unwait(button)
+    return LeaveToYou(button)
+  end
   local delay = tonumber(options.AcceptDelay) or 0
   if delay > 0 then
     C_Timer.After(delay, function() if Still(button) then AcceptNow(button) end end)
@@ -156,17 +170,24 @@ local function Hook(name, getButton)
   local button = getButton()
   if button and button.HookScript then
     button:HookScript("OnShow", ARC.Accept)
+    button:HookScript("OnHide", Unwait)
     hooked[name] = true
   end
 end
+
+local function HookAll()
+  Hook("signUp", function() return LFGListApplicationDialog and LFGListApplicationDialog.SignUpButton end)
+  Hook("invite", function() return LFGInvitePopupAcceptButton end)
+  Hook("roleCheck", function() return LFDRoleCheckPopupAcceptButton end)
+  Hook("rolePoll", function() return RolePollPopupAcceptButton end)
+end
+
+ARC.On("ADDON_LOADED", HookAll)
 
 ARC.On("PLAYER_ENTERING_WORLD", function(isLogin, isReload)
   if not (isLogin or isReload) then return end
   local options = GetOptions()
   if not options then return end
   if not options.LastRole then options.LastRole = ARC.GetRoleName() end
-  Hook("signUp", function() return LFGListApplicationDialog and LFGListApplicationDialog.SignUpButton end)
-  Hook("invite", function() return LFGInvitePopupAcceptButton end)
-  Hook("roleCheck", function() return LFDRoleCheckPopupAcceptButton end)
-  Hook("rolePoll", function() return RolePollPopupAcceptButton end)
+  HookAll()
 end)

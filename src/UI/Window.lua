@@ -181,21 +181,6 @@ local function SetupShowing(frame)
   end)
 end
 
-local function SetupEscape(frame)
-  tinsert(UISpecialFrames, "AutomaticRoleCheckWindow")
-  frame:EnableKeyboard(true)
-  if not InCombatLockdown() then frame:SetPropagateKeyboardInput(true) end
-  frame:SetScript("OnKeyDown", function(self, key)
-    if key == "ESCAPE" then
-      if not InCombatLockdown() then self:SetPropagateKeyboardInput(false) end
-      self:Hide()
-    end
-  end)
-  frame:HookScript("OnShow", function(self)
-    if not InCombatLockdown() then self:SetPropagateKeyboardInput(true) end
-  end)
-end
-
 local function BuildGrip(frame)
   frame:SetResizable(true)
   if frame.SetResizeBounds then
@@ -260,7 +245,7 @@ local function BuildWindow()
   SetupFitting(window)
   SetupShowing(window)
   window:HookScript("OnShow", function() C_Timer.After(0, header.Fit) end)
-  SetupEscape(window)
+  tinsert(UISpecialFrames, "AutomaticRoleCheckWindow")
   BuildGrip(window)
   ApplyOutline(window)
   window:Hide()

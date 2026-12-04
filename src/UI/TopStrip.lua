@@ -40,6 +40,7 @@ local function BuildEnabledBox(parent)
 end
 
 local function BuildRoleButtons(roleBox, title)
+  if not SetLFGRoles then return end
   local prev
   for _, def in ipairs(ROLES) do
     local btn = CreateFrame("Button", nil, roleBox)

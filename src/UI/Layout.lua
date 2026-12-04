@@ -32,12 +32,11 @@ local function Relayout()
   local top0 = S.placeStrip and S.placeStrip(avail) or S.layoutTop
 
   local wide = avail >= 390 + GAP + 340
-  local SECTION_OF = { left = 1, c1 = 1, c2 = 1, c3 = 1, tbl = 2, right = 2, map = wide and 2 or 1 }
+  local SECTION_OF = { left = 1, c1 = 1, c2 = 1, c3 = 1, tbl = 2, map = wide and 2 or 1 }
   local sections = { {}, {} }
   local shown = {}
   for _, g in ipairs(groups) do
     local show = (g.kind == "disabled") and not enabled or (g.kind ~= "disabled" and enabled)
-    if show and g.cond and not g.cond() then show = false end
     g.box:SetShown(show)
     if show then
       shown[#shown + 1] = g

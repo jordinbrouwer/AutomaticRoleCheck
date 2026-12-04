@@ -13,10 +13,13 @@ local function SetGameSoundMuted(mute)
   gameSoundMuted = mute
 end
 
-local function SyncGameSound()
+local function WantMuted()
   local options = GetOptions()
-  local want = options ~= nil and options.Enabled == true and options.MuteGameSound ~= false
-  if want ~= gameSoundMuted then SetGameSoundMuted(want) end
+  return options ~= nil and options.Enabled == true
+end
+
+local function SyncGameSound()
+  if WantMuted() ~= gameSoundMuted then SetGameSoundMuted(WantMuted()) end
 end
 
 ARC.PlayOwnSound = function(id)
@@ -40,7 +43,8 @@ end
 ARC.OnOptionChanged("Enabled", SyncGameSound)
 ARC.On("PLAYER_ENTERING_WORLD", function(isLogin, isReload)
   if not (isLogin or isReload) then return end
-  SyncGameSound()
+  -- Muted files can outlive a character switch, so set them both ways on login.
+  SetGameSoundMuted(WantMuted())
   AutomaticRoleCheck_Account = AutomaticRoleCheck_Account or {}
   if not AutomaticRoleCheck_Account.SeenSoundNotice then
     AutomaticRoleCheck_Account.SeenSoundNotice = true

@@ -111,5 +111,9 @@ ARC.On("ADDON_LOADED", function(addonName)
     if options[key] == nil then options[key] = value end
   end
   if not options.LastRole then options.LastRole = ARC.GetRoleName() end
-  if options.DisableOnceOnLogin then ARC.SetDisableOnce(true) end
+end)
+
+ARC.On("PLAYER_ENTERING_WORLD", function(isLogin)
+  local options = GetOptions()
+  if isLogin and options and options.DisableOnceOnLogin and options.Enabled then ARC.SetDisableOnce(true) end
 end)

@@ -42,8 +42,6 @@ local MID_X = (ColumnX(1) + ColumnX(2)) / 2
 local function BuildLink(box)
   local knot = CreateFrame("Button", nil, box)
   knot:SetSize(18, 18)
-  knot.ring = Circle(knot, 18, "BACKGROUND")
-  knot.ring:SetPoint("CENTER")
   knot.fill = Circle(knot, 16, "ARTWORK")
   knot.fill:SetPoint("CENTER")
   knot.icon = knot:CreateTexture(nil, "OVERLAY")
@@ -60,7 +58,6 @@ local function BuildLink(box)
 
   local function Paint(linked)
     local c = linked and THEME.ACCENT or THEME.GREY
-    knot.ring:SetColorTexture(0, 0, 0, 0)
     knot.fill:SetColorTexture(THEME.DISC[1], THEME.DISC[2], THEME.DISC[3], 1)
     knot.icon:SetTexture(linked and ARC.Media.Linked or ARC.Media.Unlinked)
     knot.icon:SetVertexColor(c[1], c[2], c[3], 1)

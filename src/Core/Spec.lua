@@ -72,7 +72,5 @@ end
 ARC.OnSpecChange = function(fn)
   ARC.On("PLAYER_SPECIALIZATION_CHANGED", function(unit) if unit == "player" then fn() end end)
   if HasRealSpecs() then return end
-  for _, event in ipairs(TALENT_EVENTS) do
-    if C_EventUtils.IsEventValid(event) then ARC.On(event, fn) end
-  end
+  for _, event in ipairs(TALENT_EVENTS) do ARC.On(event, fn) end
 end

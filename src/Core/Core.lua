@@ -38,6 +38,7 @@ eventFrame:SetScript("OnEvent", function(_, event, ...)
 end)
 
 ARC.On = function(event, handler)
+  if C_EventUtils and C_EventUtils.IsEventValid and not C_EventUtils.IsEventValid(event) then return end
   if not handlers[event] then
     handlers[event] = {}
     eventFrame:RegisterEvent(event)
