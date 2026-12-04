@@ -11,7 +11,6 @@ local CloseMenu, ApplyOutline = UI.CloseMenu, UI.ApplyOutline
 local WINDOW = UI.WINDOW
 local checkboxFrames, choiceButtons, tableCells = UI.checkboxFrames, UI.choiceButtons, UI.tableCells
 
-local BG = { 0.07, 0.07, 0.08, 0.97 }
 local TITLE_COLOR = { 0.91, 0.97, 1 }
 local SUBTITLE_COLOR = { 0.22, 0.77, 1 }
 local FOOTER_COLOR = { 0.79, 0.8, 0.83 }
@@ -49,27 +48,13 @@ local function BuildFrame()
   frame:SetScript("OnDragStart", frame.StartMoving)
   frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
 
-  local bg = frame:CreateTexture(nil, "BACKGROUND")
-  bg:SetAllPoints()
-  bg:SetColorTexture(BG[1], BG[2], BG[3], BG[4])
-  UI.AddBorder(frame, THEME.BORDER)
-  local accent = frame:CreateTexture(nil, "ARTWORK")
-  accent:SetPoint("TOPLEFT", 1, -1)
-  accent:SetPoint("TOPRIGHT", -1, -1)
-  accent:SetHeight(2)
-  accent:SetColorTexture(THEME.ACCENT[1], THEME.ACCENT[2], THEME.ACCENT[3], 1)
+  UI.StyleWindow(frame)
   return frame
 end
 
 local function BuildHeader(frame)
-  local header = CreateFrame("Frame", nil, frame)
-  header:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -3)
-  header:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -1, -3)
-  header:SetHeight(HEADER_H)
+  local header = UI.CreateHeaderBand(frame, HEADER_H)
   header:SetClipsChildren(true)
-  local band = header:CreateTexture(nil, "BACKGROUND")
-  band:SetAllPoints()
-  band:SetColorTexture(THEME.HEADER[1], THEME.HEADER[2], THEME.HEADER[3], 1)
   local logo = header:CreateTexture(nil, "OVERLAY")
   logo:SetSize(34, 34)
   logo:SetPoint("LEFT", header, "LEFT", 12, 0)
@@ -116,22 +101,8 @@ local function BuildFooter(frame)
   hint:SetText(L("footer_hint", ARC.ORANGE .. "/arc help|r"))
 end
 local function BuildCloseButton(frame)
-  local close = CreateFrame("Button", nil, frame)
-  close:SetSize(24, 22)
+  local close = UI.CreateCloseButton(frame, function() frame:Hide() end)
   close:SetPoint("TOPRIGHT", -9, -3)
-  local marks = {}
-  for _, angle in ipairs({ math.pi / 4, -math.pi / 4 }) do
-    local t = close:CreateTexture(nil, "ARTWORK")
-    t:SetSize(11, 1.5)
-    t:SetPoint("CENTER")
-    t:SetRotation(angle)
-    marks[#marks + 1] = t
-  end
-  local function Paint(c) for _, t in ipairs(marks) do t:SetColorTexture(c[1], c[2], c[3], 1) end end
-  Paint(THEME.MUTED)
-  close:SetScript("OnEnter", function() Paint(THEME.BRIGHT) end)
-  close:SetScript("OnLeave", function() Paint(THEME.MUTED) end)
-  close:SetScript("OnClick", function() frame:Hide() end)
 end
 
 local function SetupFitting(frame)

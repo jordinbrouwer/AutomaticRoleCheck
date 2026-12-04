@@ -15,8 +15,8 @@ Every option shows a tooltip when you hover it. Most boxes have a `Reset` link t
 ### Enabled and My role
 
 - `Enabled`: switches the addon on or off.
-- `My role`: the `Tank`, `Healer` and `Damage` roles a role check gives you when you queue. They also set your role in your group and in role polls; with more than one, the one of your spec. Click a role to switch it on or off (not in combat).
-- `Follow spec`: your roles follow your specialization.
+- `My role`: the `Tank`, `Healer` and `Damage` roles a role check gives you when you queue. While the addon is on, they also set your role when you join a group and in role polls; with more than one, the one of your spec. Click a role to switch it on or off (not in combat).
+- `Follow spec`: while the addon is on, your roles follow your specialization.
 
 ### When addon is enabled
 
@@ -53,7 +53,7 @@ While the addon is on, the game's own ready-check sound is muted (also for norma
 
 Messages show as toasts at the top of the screen; click a toast to close it.
 
-- `/arc`: open the options window.
+- `/arc` or `/automaticrolecheck`: open the options window.
 - `/arc help`: show the commands.
 - `/arc status`: show the status for the next role check.
 - `/arc enable [once]`: switch on, or with `once` for the next check only.

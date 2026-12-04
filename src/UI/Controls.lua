@@ -151,7 +151,7 @@ local function CreateChoiceRow(parent, item)
   local row = CreateFrame("Frame", nil, parent)
   row:SetHeight(LAYOUT.ROW_H)
 
-  local btn = FlatChip(row, 118, 18)
+  local btn = FlatChip(row, nil, 118, 18)
   btn:AddArrow()
   btn:SetPoint("RIGHT", row, "RIGHT", 0, 0)
   local lbl = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")

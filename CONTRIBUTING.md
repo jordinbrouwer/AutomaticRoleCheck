@@ -4,10 +4,10 @@ Contributions are welcome.
 
 ## How to contribute
 
-1. Fork the repository and create a branch from `master`.
+1. Fork the repository and create a branch from `main`.
 2. Make one feature or fix per pull request, and follow the existing code style.
 3. Run the checks (see below).
-4. Open a pull request against `master`. The checks run on it automatically.
+4. Open a pull request against `main`. The checks run on it automatically.
 
 ## Guidelines
 
@@ -29,7 +29,7 @@ Everything is in `src/`; the load order is in `src/AutomaticRoleCheck.toc`.
   - `Roles.lua`: the roles you queue as.
   - `Accept.lua`: accepting the popups, also in combat (waiting for combat to end).
   - `Minimap.lua`: the minimap button.
-  - `Command.lua`: the `/arc` commands.
+  - `Command.lua`: the `/arc` and `/automaticrolecheck` commands.
 - `src/UI/`: the options window; every file takes its tools from the `UI` table.
   - `Base.lua` (colours, sizes, shared state), `Widgets.lua`, `Tooltip.lua`, `Toast.lua` (messages), `Data.lua` (choices of the settings), `Controls.lua`, `RoleButtons.lua`, `Layout.lua` (which settings show, flow layout), `Scroll.lua`, `Groups.lua`, `TableBox.lua` ("When it is accepted"), `MinimapBox.lua` ("Minimap button"), `TopStrip.lua` ("Enabled" and "My role"), `Canvas.lua` (puts the boxes together), `Window.lua` (header, close, resize grip) and `SettingsPage.lua` (the page in the game's settings).
 - `src/AutomaticRoleCheck.tga`: the logo. `src/Media/`: the addon's other `.tga` pictures (`ARC.Media.*` gives the paths).
@@ -51,11 +51,11 @@ Checks for this addon only live in `.github/checks/`: `commands` (slash command 
 
 ## Releases (maintainers)
 
-A `feat`, `fix` or breaking commit in `src/` on `master` releases automatically: the pipeline writes the changelog, tags the version and publishes it to GitHub and CurseForge. **Actions > Pipeline > Run workflow** on `master` can force a `patch`, `minor` or `major` release.
+A `feat`, `fix` or breaking commit in `src/` on `main` releases automatically: the pipeline writes the changelog, tags the version and publishes it to GitHub and CurseForge. **Actions > Pipeline > Run workflow** on `main` can force a `patch`, `minor` or `major` release.
 
 Descriptions, website and images on GitHub and CurseForge can only be changed on their websites. The pipeline compares them with the code and, when they differ, shows a warning and a summary with what to paste.
 
 Repository setup:
 
 - Secrets `CF_API_TOKEN` and `CF_PROJECT_ID` for the CurseForge upload.
-- `github-actions` must be allowed to push to `master` (for the release commit and the README release block).
+- `github-actions` must be allowed to push to `main` (for the release commit and the README release block).

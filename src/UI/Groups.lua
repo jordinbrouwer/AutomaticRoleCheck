@@ -29,7 +29,7 @@ local checkboxFrames, groups = UI.checkboxFrames, UI.groups
     end
     local function Rest(hover)
       armedUntil = nil
-      if hover then Show("", THEME.ORANGE[1], THEME.ORANGE[2], THEME.ORANGE[3]) else Show("", THEME.GREY[1], THEME.GREY[2], THEME.GREY[3]) end
+      if hover then Show("", THEME.AMBER[1], THEME.AMBER[2], THEME.AMBER[3]) else Show("", THEME.GREY[1], THEME.GREY[2], THEME.GREY[3]) end
     end
     Rest(false)
     local function DoReset()

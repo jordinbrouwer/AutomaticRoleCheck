@@ -43,9 +43,7 @@ for _, mod in ipairs(CLICK_MODS) do
   end
 end
 
-local function GetOptions()
-  return AutomaticRoleCheck_Options
-end
+local GetOptions = ARC.GetOptions
 
 local function GetOptionValue(configKey)
   local defaultValue = ARC.Defaults and ARC.Defaults[configKey]

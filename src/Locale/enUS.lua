@@ -1,7 +1,5 @@
 AutomaticRoleCheck = AutomaticRoleCheck or {}
 
-local locale = GetLocale()
-
 local enUS = {
   settings_category = "AutomaticRoleCheck",
   page_desc = "Accepts role checks, role polls, group invites and sign-ups for you, in and out of combat. Set your roles, what to accept and when.",
@@ -99,7 +97,7 @@ local enUS = {
   role_damage = "Damage",
   role_tip = "Click to switch on or off. Used for role checks, role polls and your role in the group.",
   panel_label_FollowSpec = "Follow spec",
-  panel_desc_FollowSpec = "Your roles follow your specialization: when you switch spec, the matching role is set.",
+  panel_desc_FollowSpec = "While the addon is on, your roles follow your specialization: when you switch spec, the matching role is set.",
   mini_show_long = "Show button",
   mini_glow = "Colour",
   mini_lock = "Lock",
@@ -153,30 +151,14 @@ local enUS = {
   panel_desc_DisableOnceOnRoleChange = "Disables the addon for the next role check after you change your role.",
 }
 
-local overrides = {}
+local locales = { enUS = enUS }
 
-local merged = {}
-for k, v in pairs(enUS) do
-  merged[k] = v
-end
-local over = overrides[locale]
-if type(over) == "table" then
-  for k, v in pairs(over) do
-    merged[k] = v
-  end
-end
-
-function AutomaticRoleCheck.Loc(key, ...)
-  local fmt = merged[key]
-  if type(fmt) ~= "string" then
-    return tostring(key)
-  end
+AutomaticRoleCheck.Loc = function(key, ...)
+  local strings = locales[GetLocale()] or enUS
+  local text = strings[key] or enUS[key] or key
   if select("#", ...) > 0 then
-    local ok, result = pcall(string.format, fmt, ...)
-    if ok then
-      return result
-    end
-    return fmt
+    local ok, result = pcall(string.format, text, ...)
+    return ok and result or text
   end
-  return fmt
+  return text
 end

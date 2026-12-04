@@ -13,6 +13,10 @@ ARC.Media = {
   Grip = MEDIA_DIR .. "Grip",
 }
 
+ARC.GetOptions = function()
+  return AutomaticRoleCheck_Options
+end
+
 ARC.ORANGE = "|cfff26626"
 
 ARC.Print = function(message, kind)
@@ -20,10 +24,6 @@ ARC.Print = function(message, kind)
 end
 ARC.PrintInfo = function(message) ARC.Print(message, "info") end
 ARC.PrintError = function(message) ARC.Print(message, "error") end
-
-ARC.GetOptions = function()
-  return AutomaticRoleCheck_Options
-end
 
 ARC.RefreshMinimapState = function()
   if ARC.Minimap_OnOptionsChanged then

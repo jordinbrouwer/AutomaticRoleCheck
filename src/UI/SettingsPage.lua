@@ -25,9 +25,8 @@ do
   desc:SetJustifyH("LEFT")
   desc:SetText(L("page_desc"))
 
-  local open = FlatChip(canvasFrame, 280, 30)
+  local open = FlatChip(canvasFrame, L("page_open"), 280, 30)
   open:SetPoint("CENTER", canvasFrame, "CENTER", 0, 0)
-  open:SetText(L("page_open"))
   open:SetScript("OnClick", function()
     if SettingsPanel and HideUIPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
     ARC.OpenOptions()

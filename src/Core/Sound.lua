@@ -45,7 +45,6 @@ ARC.On("PLAYER_ENTERING_WORLD", function(isLogin, isReload)
   if not (isLogin or isReload) then return end
   -- Muted files can outlive a character switch, so set them both ways on login.
   SetGameSoundMuted(WantMuted())
-  AutomaticRoleCheck_Account = AutomaticRoleCheck_Account or {}
   if not AutomaticRoleCheck_Account.SeenSoundNotice then
     AutomaticRoleCheck_Account.SeenSoundNotice = true
     ARC.ShowToast(ARC.Loc("notice_sound"), "info", { sticky = true, width = 350 })

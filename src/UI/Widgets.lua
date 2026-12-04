@@ -2,7 +2,51 @@ local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
 
-local function Circle(parent, size, layer)
+function UI.StyleWindow(frame)
+  local background = frame:CreateTexture(nil, "BACKGROUND")
+  background:SetAllPoints(frame)
+  background:SetColorTexture(unpack(THEME.WINDOW))
+  UI.AddBorder(frame, THEME.BORDER)
+  local accent = frame:CreateTexture(nil, "ARTWORK")
+  accent:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
+  accent:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -1, -1)
+  accent:SetHeight(2)
+  accent:SetColorTexture(unpack(THEME.ACCENT))
+end
+
+function UI.CreateHeaderBand(parent, height)
+  local bar = CreateFrame("Frame", nil, parent)
+  bar:SetPoint("TOPLEFT", parent, "TOPLEFT", 1, -3)
+  bar:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -1, -3)
+  bar:SetHeight(height)
+  local background = bar:CreateTexture(nil, "BACKGROUND")
+  background:SetAllPoints(bar)
+  background:SetColorTexture(unpack(THEME.HEADER))
+  return bar
+end
+
+function UI.CreateCloseButton(parent, onClick)
+  local close = CreateFrame("Button", nil, parent)
+  close:SetSize(24, 22)
+  local bars = {}
+  for _, angle in ipairs({ 45, -45 }) do
+    local bar = close:CreateTexture(nil, "ARTWORK")
+    bar:SetSize(11, 1.5)
+    bar:SetPoint("CENTER", close, "CENTER", 0, 0)
+    bar:SetRotation(math.rad(angle))
+    bars[#bars + 1] = bar
+  end
+  local function Paint(color)
+    for _, bar in ipairs(bars) do bar:SetColorTexture(color[1], color[2], color[3], 1) end
+  end
+  close:SetScript("OnEnter", function() Paint(THEME.BRIGHT) end)
+  close:SetScript("OnLeave", function() Paint(THEME.MUTED) end)
+  close:SetScript("OnClick", onClick)
+  Paint(THEME.MUTED)
+  return close
+end
+
+function UI.Circle(parent, size, layer)
   local t = parent:CreateTexture(nil, layer or "ARTWORK")
   t:SetSize(size, size)
   local m = parent:CreateMaskTexture()
@@ -13,7 +57,7 @@ local function Circle(parent, size, layer)
   return t
 end
 
-local function FlatSwitch(parent, onChange)
+function UI.FlatSwitch(parent, onChange)
   local b = CreateFrame("Button", nil, parent)
   b:SetSize(26, 14)
   b.track = b:CreateTexture(nil, "BACKGROUND")
@@ -56,7 +100,7 @@ local function FlatSwitch(parent, onChange)
   return b
 end
 
-local function FlatChip(parent, width, height)
+function UI.FlatChip(parent, label, width, height)
   local b = CreateFrame("Button", nil, parent)
   b:SetSize(width, height)
   b.bg = b:CreateTexture(nil, "BACKGROUND")
@@ -65,6 +109,7 @@ local function FlatChip(parent, width, height)
   local border = UI.AddBorder(b, THEME.BORDER)
   b.label = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   b.label:SetPoint("CENTER")
+  if label then b.label:SetText(label) end
   b.disabled = false
   function b:SetText(text) self.label:SetText(text) end
   function b:Enable() self.disabled = false self:SetAlpha(1) end
@@ -89,16 +134,3 @@ local function FlatChip(parent, width, height)
   b:SetScript("OnLeave", function() UI.SetBorderColor(border, THEME.BORDER) end)
   return b
 end
-
-local function ApplyOutline(frame, flags)
-  flags = flags or "OUTLINE"
-  for _, region in ipairs({ frame:GetRegions() }) do
-    if region.GetObjectType and region:GetObjectType() == "FontString" then
-      local path, size = region:GetFont()
-      if path then region:SetFont(path, size, flags) end
-    end
-  end
-  for _, child in ipairs({ frame:GetChildren() }) do ApplyOutline(child, flags) end
-end
-
-UI.Circle, UI.FlatSwitch, UI.FlatChip, UI.ApplyOutline = Circle, FlatSwitch, FlatChip, ApplyOutline

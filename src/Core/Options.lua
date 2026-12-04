@@ -105,6 +105,7 @@ end
 ARC.On("ADDON_LOADED", function(addonName)
   if addonName ~= ARC.AddonName then return end
   AutomaticRoleCheck_Options = AutomaticRoleCheck_Options or {}
+  AutomaticRoleCheck_Account = AutomaticRoleCheck_Account or {}
   local options = AutomaticRoleCheck_Options
   Migrate(options)
   for key, value in pairs(ARC.Defaults) do

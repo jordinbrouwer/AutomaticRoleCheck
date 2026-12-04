@@ -112,7 +112,7 @@ local function MakeCell(box, kind, key, showTip)
     cell.sync = function() sw:SetChecked(GetOptionValue(key) == true) end
     cell.enable = function(on) if on then sw:Enable() else sw:Disable() end end
   else
-    local chip = FlatChip(box, CELL_W, 18)
+    local chip = FlatChip(box, nil, CELL_W, 18)
     chip:AddArrow()
     chip:SetScript("OnClick", function(self) OpenChoiceMenu(self, key) end)
     chip:HookScript("OnEnter", showTip)

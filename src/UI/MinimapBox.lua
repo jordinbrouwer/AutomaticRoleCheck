@@ -76,7 +76,7 @@ local function BuildGrid(box)
     grid.chips[rowIndex] = {}
     for col, mod in ipairs(CLICK_MODS) do
       local key = "Minimap" .. mod .. name .. "Click"
-      local chip = FlatChip(box, 80, 18)
+      local chip = FlatChip(box, nil, 80, 18)
       chip:SetScript("OnClick", function(self) OpenChoiceMenu(self, key) end)
       chip:AddArrow()
       chip:HookScript("OnEnter", function(self)

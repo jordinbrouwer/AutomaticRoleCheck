@@ -13,7 +13,7 @@ local MAX_TOASTS = 4
 local SECONDS = { info = 5, error = 7 }
 local TITLE_COLOR = { 0.91, 0.97, 1 }
 local BORDER = { info = { 0.11, 0.29, 0.4 }, error = { 0.8, 0.2, 0.2 } }
-local BAR = { info = THEME.ORANGE, error = { 1, 0.28, 0.28 } }
+local BAR = { info = THEME.AMBER, error = { 1, 0.28, 0.28 } }
 local CELL_GAP_X, CELL_GAP_Y = 12, 10
 local KEY_H = 18
 local KEY_BG, KEY_EDGE, KEY_SHADOW = { 0.114, 0.133, 0.169 }, { 0.23, 0.26, 0.31 }, { 0.04, 0.05, 0.06 }
@@ -52,7 +52,7 @@ local function MakeKey(toast, opt)
     edge, text = OPT_EDGE, THEME.ACCENT
   else
     bg:SetColorTexture(KEY_BG[1], KEY_BG[2], KEY_BG[3], 1)
-    edge, text = KEY_EDGE, THEME.ORANGE
+    edge, text = KEY_EDGE, THEME.AMBER
   end
   UI.AddBorder(key, edge)
   local shadow = key:CreateTexture(nil, "ARTWORK")

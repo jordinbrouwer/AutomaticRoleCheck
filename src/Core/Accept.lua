@@ -151,7 +151,7 @@ end
 ARC.Accept = function(button)
   local options = GetOptions()
   if not options then return end
-  if IsRolePoll(button) then PickPollRole() end
+  if IsRolePoll(button) and (options.Enabled or options.EnableOnce) then PickPollRole() end
   if not ShouldAccept(button, options) then
     Unwait(button)
     return LeaveToYou(button)

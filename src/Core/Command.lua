@@ -1,5 +1,6 @@
 local ARC = AutomaticRoleCheck
 SLASH_AUTOMATICROLECHECK1 = "/arc"
+SLASH_AUTOMATICROLECHECK2 = "/automaticrolecheck"
 local L = ARC.Loc
 
 local GetOptions = ARC.GetOptions
@@ -110,7 +111,7 @@ SlashCmdList.AUTOMATICROLECHECK = function(cmd)
   arg = arg or ""
 
   if action == "" then
-    if EnsureOptionsLoaded() then ARC.OpenOptions() end
+    ARC.OpenOptions()
     return
   end
   if action == "help" then
