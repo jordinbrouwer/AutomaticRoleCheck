@@ -1,7 +1,15 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.9.4...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.10.0...master)
+
+## [2.10.0 (2026-12-04)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.10.0)
+
+### Added
+- /automaticrolecheck opens the options too, roles are left alone while the addon is off, and the code follows the same base as the other addons. ([8cd9e5c](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/8cd9e5c48f8c6cb99b1f4e8da1f1db9cdbb748c4))
+
+### Fixed
+- Role checks are accepted or skipped as set, the options window no longer takes your keyboard, and sounds, the minimap button and older clients behave. ([4e7051f](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/4e7051f6597581201692d22c5fcdd60bc036651c))
 
 ## [2.9.4 (2026-12-02)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.9.4)
 
