@@ -6,6 +6,8 @@ local pending = {}
 local function IsRoleCheck(button) return button == LFDRoleCheckPopupAcceptButton end
 local function IsRolePoll(button) return button == RolePollPopupAcceptButton end
 local function IsInvite(button) return button == LFGInvitePopupAcceptButton end
+-- The game only sends a sign-up during the player's own click, so it is never delayed or held for after combat.
+local function IsSignUp(button) return LFGListApplicationDialog and button == LFGListApplicationDialog.SignUpButton end
 
 local function PopupKind(button)
   if IsRoleCheck(button) then return "RoleCheck" end
@@ -123,17 +125,24 @@ end
 
 local function AcceptNow(button)
   local options = GetOptions() or {}
-  if InCombatLockdown() then
+  local combat = InCombatLockdown()
+  if combat and not IsSignUp(button) then
     if options.AcceptInCombat ~= false then Wait(button) else LeaveToYou(button) end
     return
   end
-  if options.AcceptOutOfCombat == false or not Still(button) then return end
-  if options.HideOutOfCombat ~= false then HidePopup(button) end
+  local accept, hide, sound, kit
+  if combat then
+    accept, hide = options.AcceptInCombat ~= false, options.HideInCombat ~= false
+    sound, kit = options.PlaySoundInCombat ~= false, options.Sound
+  else
+    accept, hide = options.AcceptOutOfCombat ~= false, options.HideOutOfCombat ~= false
+    sound, kit = options.PlaySoundOutOfCombat == true, options.SoundOutOfCombat
+  end
+  if not accept or not Still(button) then return end
+  if hide then HidePopup(button) end
   Click(button)
   C_Timer.After(0.3, function() ShowPopup(button) end)
-  if options.PlaySoundOutOfCombat == true then
-    ARC.PlayOwnSound(tonumber(options.SoundOutOfCombat) or 8960)
-  end
+  if sound then ARC.PlayOwnSound(tonumber(kit) or 8960) end
 end
 
 local ENUM_ROLE = { TANK = "Tank", HEALER = "Healer", DAMAGER = "Damage" }
@@ -157,7 +166,7 @@ ARC.Accept = function(button)
     return LeaveToYou(button)
   end
   local delay = tonumber(options.AcceptDelay) or 0
-  if delay > 0 then
+  if delay > 0 and not IsSignUp(button) then
     C_Timer.After(delay, function() if Still(button) then AcceptNow(button) end end)
   else
     AcceptNow(button)
@@ -190,4 +199,9 @@ ARC.On("PLAYER_ENTERING_WORLD", function(isLogin, isReload)
   if not options then return end
   if not options.LastRole then options.LastRole = ARC.GetRoleName() end
   HookAll()
+  local account = AutomaticRoleCheck_Account
+  if not account.SeenSignUpNotice and (tonumber(options.AcceptDelay) or 0) > 0 and options.AcceptSignUp ~= false then
+    account.SeenSignUpNotice = true
+    ARC.ShowToast(ARC.Loc("notice_signup"), "info", { sticky = true, width = 350 })
+  end
 end)
