@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.10.0...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.10.1...master)
+
+## [2.10.1 (2026-12-10)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.10.1)
+
+### Fixed
+- Group sign-ups are sent right away, also in combat or with a wait set, so they no longer silently fail. ([8b260be](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/8b260be9d07a8ec93753b346fcd8739dbe056a78))
 
 ## [2.10.0 (2026-12-04)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.10.0)
 
