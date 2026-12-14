@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.10.1...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.10.2...master)
+
+## [2.10.2 (2026-12-14)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.10.2)
+
+### Fixed
+- Your role is only set when it changes, so zoning in or out of an instance no longer spams the group with role messages. ([b6c1234](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/b6c123472f13dd8ec516d3c6ef2b882e7b3de5ee))
 
 ## [2.10.1 (2026-12-10)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.10.1)
 
