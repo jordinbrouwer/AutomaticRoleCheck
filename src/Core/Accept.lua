@@ -6,7 +6,6 @@ local pending = {}
 local function IsRoleCheck(button) return button == LFDRoleCheckPopupAcceptButton end
 local function IsRolePoll(button) return button == RolePollPopupAcceptButton end
 local function IsInvite(button) return button == LFGInvitePopupAcceptButton end
--- The game only sends a sign-up during the player's own click, so it is never delayed or held for after combat.
 local function IsSignUp(button) return LFGListApplicationDialog and button == LFGListApplicationDialog.SignUpButton end
 
 local function PopupKind(button)

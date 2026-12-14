@@ -15,7 +15,6 @@ local function HasRealSpecs()
   return (select(2, Spec.GetSpecializationInfo(2))) ~= nil
 end
 
--- Forever keeps the three trees as groups of one trait tree; a talent counts for each group it is in.
 local function TraitPoints()
   local config = C_ClassTalents and C_ClassTalents.GetActiveConfigID()
   local info = config and C_Traits.GetConfigInfo(config)
@@ -36,7 +35,6 @@ local function TraitPoints()
   return points
 end
 
--- Classic Era gives (name, icon, points); later classic clients (id, name, text, icon, points).
 local function TabPoints()
   local points = { 0, 0, 0 }
   if not GetTalentTabInfo then return points end
