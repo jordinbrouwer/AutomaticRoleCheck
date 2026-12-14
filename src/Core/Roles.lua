@@ -10,11 +10,15 @@ end
 ARC.SetRoles = function(tank, healer, damage)
   if not SetLFGRoles then return false end
   if InCombatLockdown() then return false end
-  local leader = GetLFGRoles and select(1, GetLFGRoles()) or false
-  pcall(SetLFGRoles, leader and true or false, tank and true or false, healer and true or false, damage and true or false)
+  tank, healer, damage = tank and true or false, healer and true or false, damage and true or false
+  local t, h, d = ARC.GetRoles()
+  if t ~= tank or h ~= healer or d ~= damage then
+    local leader = GetLFGRoles and select(1, GetLFGRoles()) or false
+    pcall(SetLFGRoles, leader and true or false, tank, healer, damage)
+  end
   if IsInGroup() then
     local role = ARC.GroupRole(tank, healer, damage)
-    if role and UnitSetRole then pcall(UnitSetRole, "player", role) end
+    if role and UnitSetRole and not (UnitGroupRolesAssigned and UnitGroupRolesAssigned("player") == role) then pcall(UnitSetRole, "player", role) end
   end
   return true
 end

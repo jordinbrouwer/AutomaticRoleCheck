@@ -11,5 +11,5 @@ read_globals = {
   "strtrim", "strlower", "C_Timer", "Minimap", "GetMinimapShape", "GetCursorPosition", "GetLocale", "C_Texture",
   "GetLFGRoles", "SetLFGRoles", "GetTime", "HideUIPanel", "InCombatLockdown", "IsAltKeyDown", "IsControlKeyDown",
   "IsInGroup", "IsInInstance", "MuteSoundFile", "UnmuteSoundFile", "PixelUtil", "PlaySound", "SOUNDKIT", "UIParent",
-  "UISpecialFrames", "UnitGetAvailableRoles", "UnitSetRole", "hooksecurefunc", "tinsert",
+  "UISpecialFrames", "UnitGetAvailableRoles", "UnitSetRole", "UnitGroupRolesAssigned", "hooksecurefunc", "tinsert",
 }
