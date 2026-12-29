@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.10.2...master)
+## [Unreleased](https://github.com/jordinbrouwer/AutomaticRoleCheck/compare/2.10.3...master)
+
+## [2.10.3 (2026-12-29)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.10.3)
+
+### Fixed
+- Give the text in tooltips the same room above and below. ([5112d4a](https://github.com/jordinbrouwer/AutomaticRoleCheck/commit/5112d4aed8c72880cc918df84b398209eb61e7d2))
 
 ## [2.10.2 (2026-12-14)](https://github.com/jordinbrouwer/AutomaticRoleCheck/releases/tag/2.10.2)
 
