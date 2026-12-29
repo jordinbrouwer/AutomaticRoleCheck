@@ -9,8 +9,14 @@ Lightweight approach for automatically accepting role check pop-ups.
 ## Usage
 
 Type `/arc` to open the options window. You can also open it from the game's settings: **AutomaticRoleCheck** > **Open AutomaticRoleCheck**.
-Drag the grip in the bottom right corner to change the width and height of the window; right-click the grip to go back to the default size.
+
+<p><img src="docs/images/1-options.png" alt="Options window: Enabled, My role, When addon is enabled, What to accept, Only when, When it is accepted and Minimap button" width="640"></p>
+
 Every option shows a tooltip when you hover it. Most boxes have a `Reset` link that puts the settings of that box back to their defaults; click it twice to confirm.
+
+Drag the grip in the bottom right corner to change the width and height of the window; right-click the grip to go back to the default size.
+
+<p><img src="docs/images/3-size.gif" alt="Dragging the corner of the options window to make it narrower, while the boxes move under each other" width="640"></p>
 
 ### Enabled and My role
 
@@ -29,6 +35,8 @@ Every option shows a tooltip when you hover it. Most boxes have a `Reset` link t
 
 - `What to accept`: `Role checks`, `Role polls`, `Group invites` and `Group sign-ups`.
 - `Only when`: `When I play a tank`, `When I play a healer`, `When I play damage`, and `Where`: `Everywhere`, `Group or instance` or `Instance only`.
+
+<p><img src="docs/images/2-change.gif" alt="Switching on Disable whilst AFK, and switching off Group invites and Hide the popup" width="640"></p>
 
 ### When it is accepted
 
@@ -60,6 +68,10 @@ Messages show as toasts at the top of the screen; click a toast to close it.
 - `/arc disable [once]`: switch off, or with `once` for the next check only.
 - `/arc minimap [show|hide|toggle]`: show the minimap button, hide it, or switch between the two.
 
+<p><img src="docs/images/4-messages.gif" alt="Two messages at the top of the screen, and one of them is clicked away" width="255"></p>
+
+<p><img src="docs/images/5-commands.png" alt="The commands that /arc help shows" width="302"></p>
+
 ### Skipping next role check
 
 For in-the-moment use, this is the fastest way to skip a single role check:
@@ -77,14 +89,6 @@ By default:
 - `Right-click`: open the options.
 
 In the `Minimap button` box you choose what `Left-click`, `Right-click`, `Shift + Left-click` and `Shift + Right-click` do (`Switch on or off`, `Open options`, `Skip next check`, `Hide the button` or `Nothing`), and switch `Show button`, `Colour` (the status colour of the check mark) and `Lock` (no dragging around the minimap). The tooltip of the button lists your clicks.
-
-## Screenshots
-
-<p><img src="docs/images/1-options.png" alt="Options window: Enabled, My role, When addon is enabled, What to accept, Only when, When it is accepted and Minimap button" width="400"></p>
-
-<p><img src="docs/images/2-toast.png" alt="A status message shown as a toast at the top of the screen" width="400"></p>
-
-<p><img src="docs/images/3-commands.png" alt="Commands toast from /arc help" width="400"></p>
 
 ## Development
 
