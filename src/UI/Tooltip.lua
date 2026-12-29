@@ -2,7 +2,7 @@ local ARC = AutomaticRoleCheck
 local UI = ARC.UI
 local THEME = UI.THEME
 
-local MAX_W, PAD = 260, 10
+local MAX_W, PAD, PAD_TOP = 260, 10, 8
 
 local frame = CreateFrame("Frame", "AutomaticRoleCheckTip", UIParent)
 frame:SetFrameStrata("TOOLTIP")
@@ -13,7 +13,7 @@ bg:SetAllPoints()
 bg:SetColorTexture(THEME.TIP_BG[1], THEME.TIP_BG[2], THEME.TIP_BG[3], 0.98)
 UI.AddBorder(frame, THEME.ACCENT)
 local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-title:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD)
+title:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD_TOP)
 title:SetJustifyH("LEFT")
 title:SetTextColor(THEME.ACCENT[1], THEME.ACCENT[2], THEME.ACCENT[3])
 local body = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -31,7 +31,7 @@ function Tip.Show(owner, anchor, titleText, ...)
   local hasTitle = titleText ~= nil and titleText ~= ""
   local hasBody = bodyText ~= ""
   frame.owner = owner
-  local w, h = 0, PAD * 2
+  local w, h = 0, PAD_TOP + PAD
   title:SetShown(hasTitle)
   if hasTitle then
     title:SetWidth(0)
@@ -51,7 +51,7 @@ function Tip.Show(owner, anchor, titleText, ...)
     if hasTitle then
       body:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4)
     else
-      body:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD)
+      body:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -PAD_TOP)
     end
   end
   frame:SetSize(math.ceil(w) + PAD * 2, math.ceil(h))
